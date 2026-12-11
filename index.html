@@ -122,6 +122,18 @@ body{background:#070b19}
 @keyframes bloom{50%{transform:translateY(-7px) rotate(-6deg) scale(1.08)}}
 @media(max-width:480px){.fun-card{padding:13px}.gift-wrap{height:130px}}
 
+
+/* quick arcade mini-game */
+.game-panel{border:1px solid #65d9f044;border-radius:18px;background:linear-gradient(145deg,#10233c,#11152e);padding:15px;margin:18px 0}
+.game-stats{display:flex;justify-content:space-between;color:#a9c6df;font-size:12px;font-weight:800;letter-spacing:.08em;margin-bottom:12px}
+.game-arena{height:190px;position:relative;overflow:hidden;border-radius:14px;border:1px solid #456486;background:radial-gradient(circle at 50% 40%,#1b4261,#0b1428 75%);touch-action:manipulation}
+.game-arena:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#8be8ff0b 1px,transparent 1px),linear-gradient(90deg,#8be8ff0b 1px,transparent 1px);background-size:25px 25px}
+.bye-target{position:absolute;left:42%;top:38%;width:76px;height:48px;border:1px solid #b4f5ff;border-radius:13px;background:linear-gradient(130deg,#8be8ff,#aeb8ff);color:#071626;font-weight:950;letter-spacing:.12em;box-shadow:0 0 25px #75e5ff88;transform:translate(-50%,-50%);transition:left .18s ease,top .18s ease,transform .12s}
+.bye-target:active{transform:translate(-50%,-50%) scale(.88)}
+.game-hint{font-size:12px;color:#a9bdd6;margin:10px 2px 0}
+.game-start{width:100%;margin-top:13px}
+.game-result{min-height:22px;color:#bcefff;text-align:center;font-weight:750;font-size:13px;margin-top:10px}
+.game-continue:disabled{opacity:.35;cursor:not-allowed;filter:grayscale(.6)}
 </style>
 </head>
 <body>
@@ -243,7 +255,43 @@ body{background:#070b19}
   document.getElementById('finishNote').textContent='Your verdict is completely yours.';
   show(0);
  });
- const giftBtn=document.getElementById('revealGift');
+
+ const gameStart=document.getElementById('gameStart');
+ const gameTarget=document.getElementById('byeTarget');
+ const gameArena=document.getElementById('gameArena');
+ const gameContinue=document.getElementById('gameContinue');
+ let gameScore=0,gameClock=null,gameRunning=false;
+ function moveTarget(){
+  const maxX=Math.max(42,gameArena.clientWidth-42),maxY=Math.max(35,gameArena.clientHeight-30);
+  gameTarget.style.left=(38+Math.random()*(maxX-38))+'px';
+  gameTarget.style.top=(28+Math.random()*(maxY-28))+'px';
+ }
+ function endGame(){
+  gameRunning=false;clearInterval(gameClock);gameClock=null;
+  document.getElementById('gameTime').textContent='0';
+  document.getElementById('gameResult').textContent=gameScore>=12?'Amazing reflexes! BYE delivery expert. 🏆':gameScore>=5?'Nice one! The goodbye has been rescued. ✔':'Good attempt! At least this BYE didn’t get missed. 😄';
+  gameStart.textContent='PLAY AGAIN ↻';gameContinue.disabled=false;
+ }
+ gameStart.addEventListener('click',()=>{
+  clearInterval(gameClock);gameScore=0;gameRunning=true;gameContinue.disabled=true;
+  document.getElementById('gameScore').textContent='0';
+  document.getElementById('gameTime').textContent='15';
+  document.getElementById('gameResult').textContent='Go go go!';
+  gameStart.textContent='GAME IN PROGRESS…';
+  moveTarget();
+  const endAt=Date.now()+15000;
+  gameClock=setInterval(()=>{
+   const left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+   document.getElementById('gameTime').textContent=String(left);
+   if(left<=0)endGame();
+  },100);
+ });
+ gameTarget.addEventListener('click',()=>{
+  if(!gameRunning)return;
+  gameScore++;document.getElementById('gameScore').textContent=String(gameScore);moveTarget();
+ });
+ gameContinue.addEventListener('click',()=>{if(!gameContinue.disabled)show(current+1)});
+\n const giftBtn=document.getElementById('revealGift');
  if(giftBtn) giftBtn.addEventListener('click',()=>{
   const note=document.getElementById('giftNote');
   note.textContent='BONUS UNLOCKED: +100 GOODBYE POINTS. Redeemable for one proper bye next time. 🏆';
