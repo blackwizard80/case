@@ -223,35 +223,43 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
 }
 
 
-/* Short in-between cinematic clips */
-.transition-clip{position:fixed;inset:0;z-index:40;display:grid;place-items:center;overflow:hidden;pointer-events:none;visibility:hidden;opacity:0;background:linear-gradient(180deg,#091629 0%,#142c43 62%,#080f1d 100%)}
-.transition-clip.play{visibility:visible;animation:clipFade .86s ease both}
-@keyframes clipFade{0%{opacity:0}12%,76%{opacity:1}100%{opacity:0}}
-.clip-skyline{position:absolute;left:0;right:0;bottom:0;height:37%;display:flex;align-items:end;justify-content:space-around;gap:3px;opacity:.75}
-.clip-skyline i{display:block;width:12%;height:60%;background:#1b344b;position:relative}
-.clip-skyline i:nth-child(2n){height:86%;width:8%}.clip-skyline i:nth-child(3n){height:48%;width:15%}
-.clip-skyline i:after{content:"";position:absolute;inset:12%;background:repeating-linear-gradient(0deg,transparent 0 12px,#b5d8df24 13px 15px)}
-.clip-road{position:absolute;left:0;right:0;bottom:0;height:17%;background:#080e19;border-top:1px solid #a9c6d522}
-.clip-road:after{content:"";position:absolute;top:50%;left:0;right:0;height:2px;background:repeating-linear-gradient(90deg,#d8e9ed66 0 34px,transparent 34px 75px);animation:clipRoad  .5s linear infinite}
-@keyframes clipRoad{to{background-position:-75px 0}}
-.clip-bus{position:absolute;left:-65%;top:42%;width:min(52vw,390px);height:100px;border:2px solid #b8d1dc;border-radius:12px 22px 5px 5px;background:linear-gradient(#d8e5e9 0 9%,#41677e 10% 83%,#172c40 84%);box-shadow:0 15px 35px #0008;animation:clipBusPass .78s cubic-bezier(.35,.05,.65,.95) both}
-.clip-bus:before{content:"";position:absolute;left:6%;right:22%;top:16%;height:46%;border:3px solid #a9c3ce;border-radius:4px;background:repeating-linear-gradient(90deg,#294c63 0 29%,#8ca9b5 30% 31%,#294c63 32% 62%,#8ca9b5 63% 64%,#294c63 65%)}
-.clip-bus:after{content:"";position:absolute;right:4%;top:17%;width:13%;height:47%;border:3px solid #a9c3ce;border-radius:4px 12px 4px 4px;background:#31536a}
-@keyframes clipBusPass{0%{left:-65%;transform:scale(.88)}100%{left:115%;transform:scale(1.02)}}
-.clip-light{position:absolute;inset:-30% auto -30% -45%;width:28%;background:linear-gradient(90deg,transparent,#d9f7ff55,transparent);transform:skewX(-18deg);animation:clipLight .82s ease both}
-@keyframes clipLight{to{left:130%}}
-.clip-label{position:absolute;top:24%;left:12%;right:12%;text-align:center;color:#c6e4ef;font-size:9px;font-weight:850;letter-spacing:.24em;opacity:0;transform:translateY(8px);animation:clipLabel .6s .1s ease both}
-@keyframes clipLabel{35%,100%{opacity:1;transform:translateY(0)}}
-.transition-clip.clip-window{background:linear-gradient(180deg,#101d35,#29485c 58%,#091321)}
-.transition-clip.clip-window .clip-bus{top:34%;height:clamp(110px,24vw,180px);width:min(76vw,540px);border-radius:17px;animation:clipWindowPass .82s ease both}
-@keyframes clipWindowPass{0%{left:110%;transform:scale(.92)}100%{left:-85%;transform:scale(1.05)}}
-.transition-clip.clip-night{background:linear-gradient(180deg,#080f20,#233c56 70%,#080e19)}
-.transition-clip.clip-night .clip-bus{top:48%;height:72px;animation:clipBusPass .68s ease-in-out both}
-.transition-clip.clip-night .clip-skyline{transform:scale(1.08);animation:clipCityZoom .85s ease both}
-@keyframes clipCityZoom{from{transform:scale(1.18);opacity:.2}to{transform:scale(1);opacity:.8}}
-.transition-clip.clip-window .clip-label{color:#e2e9f9}
-@media(max-width:600px){.clip-bus{height:76px;width:72vw}.transition-clip.clip-window .clip-bus{height:92px;width:88vw}.clip-label{top:25%;font-size:8px;letter-spacing:.16em}}
-@media(prefers-reduced-motion:reduce){.transition-clip{display:none!important}.clip-road:after{animation:none}}
+
+/* Fast, varied micro-scenes between pages */
+.transition-clip{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;pointer-events:none;visibility:hidden;opacity:0;background:radial-gradient(ellipse at 50% 48%,#244765 0%,#101f36 48%,#070d19 100%)}
+.transition-clip.play{visibility:visible;animation:microCurtain .58s cubic-bezier(.2,.75,.3,1) both}
+@keyframes microCurtain{0%{opacity:0}12%,72%{opacity:1}100%{opacity:0}}
+.clip-stage{position:relative;width:min(76vw,340px);height:150px;display:grid;place-items:center}
+.clip-streaks{position:absolute;inset:0;overflow:hidden}
+.clip-streaks i{position:absolute;left:-45%;width:190%;height:1px;background:linear-gradient(90deg,transparent,#bdeeffaa,transparent);transform:rotate(-9deg);animation:streakShoot .42s ease-out both}
+.clip-streaks i:nth-child(1){top:25%;animation-delay:0s}.clip-streaks i:nth-child(2){top:50%;animation-delay:.05s}.clip-streaks i:nth-child(3){top:75%;animation-delay:.1s}
+@keyframes streakShoot{from{translate:-35% 0;opacity:0}35%{opacity:1}to{translate:45% 0;opacity:0}}
+.clip-object{position:relative;z-index:2;filter:drop-shadow(0 12px 18px #0008)}
+.clip-bus{width:190px;height:76px;border:2px solid #d3e4e8;border-radius:11px 22px 6px 6px;background:linear-gradient(#dce9e9 0 10%,#47738b 11% 82%,#172b40 83%);animation:microBus .48s cubic-bezier(.2,.75,.3,1) both}
+.clip-bus:before{content:"";position:absolute;left:7%;right:22%;top:17%;height:44%;border:3px solid #a9c4d0;border-radius:4px;background:repeating-linear-gradient(90deg,#294c63 0 29%,#a9c4d0 30% 32%,#294c63 33% 63%,#a9c4d0 64% 66%,#294c63 67%)}
+.clip-bus:after{content:"";position:absolute;right:4%;top:17%;width:13%;height:45%;border:3px solid #a9c4d0;border-radius:4px 12px 4px 4px;background:#31536a}
+@keyframes microBus{from{transform:translateX(-130vw) skewX(-12deg) scale(.8)}65%{transform:translateX(8px) skewX(0) scale(1.04)}to{transform:translateX(0) scale(1)}}
+.clip-ticket{width:130px;height:84px;border:1px solid #d4f3ff;border-radius:10px;background:linear-gradient(135deg,#c8f2f4,#a6c6ec);color:#11253b;display:grid;place-items:center;font-size:12px;font-weight:950;letter-spacing:.2em;transform:rotate(-9deg);animation:ticketFlip .5s cubic-bezier(.2,.8,.25,1) both}
+.clip-ticket:before,.clip-ticket:after{content:"";position:absolute;left:9px;right:9px;border-top:1px dashed #42627b66}
+.clip-ticket:before{top:13px}.clip-ticket:after{bottom:13px}
+@keyframes ticketFlip{from{transform:translateY(50px) rotate(30deg) scale(.4);opacity:0}55%{transform:translateY(-5px) rotate(-13deg) scale(1.08);opacity:1}to{transform:translateY(0) rotate(-9deg) scale(1)}}
+.clip-lens{width:105px;height:105px;border:3px solid #bdeeff;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 9px #bdeeff18,0 0 0 19px #bdeeff0b;animation:lensSnap .48s cubic-bezier(.15,.8,.3,1) both}
+.clip-lens:before{content:"";width:42px;height:42px;border:3px solid #d8f7ff;border-radius:50%;background:#8bdcf322;box-shadow:0 0 25px #8bdcf255}
+@keyframes lensSnap{0%{transform:scale(1.7);opacity:0}65%{transform:scale(.88);opacity:1}100%{transform:scale(1)}}
+.clip-arrow{width:130px;height:55px;position:relative;animation:arrowDash .45s cubic-bezier(.2,.8,.2,1) both}
+.clip-arrow:before{content:"";position:absolute;left:0;right:24px;top:26px;height:4px;border-radius:4px;background:#a9f2ff;box-shadow:0 0 18px #a9f2ff88}
+.clip-arrow:after{content:"";position:absolute;right:18px;top:11px;width:30px;height:30px;border-top:4px solid #a9f2ff;border-right:4px solid #a9f2ff;transform:rotate(45deg);border-radius:2px}
+@keyframes arrowDash{from{transform:translateX(-110px) scale(.7);opacity:0}to{transform:translateX(0) scale(1);opacity:1}}
+.clip-shutter{width:100px;height:100px;border:2px solid #bdeeff;border-radius:50%;position:relative;animation:shutterPop .48s ease both}
+.clip-shutter:before,.clip-shutter:after{content:"";position:absolute;inset:13px;border:2px dashed #bdeeffaa;border-radius:50%}
+.clip-shutter:after{inset:31px;border-style:solid;background:#bdeeff1a}
+@keyframes shutterPop{0%{transform:scale(.1) rotate(-90deg);opacity:0}70%{transform:scale(1.15) rotate(12deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.transition-clip.v0{background:radial-gradient(ellipse at center,#244765,#091426 72%)}
+.transition-clip.v1{background:linear-gradient(135deg,#13243d,#34516a 48%,#091426)}
+.transition-clip.v2{background:radial-gradient(circle at center,#294d65,#081426 72%)}
+.transition-clip.v3{background:linear-gradient(110deg,#071321,#1d3b54 50%,#071321)}
+.transition-clip.v4{background:radial-gradient(ellipse at 50% 45%,#293d65,#090f20 70%)}
+@media(max-width:600px){.clip-stage{width:84vw;height:125px}.clip-bus{transform:scale(.84)}.clip-ticket{transform:scale(.88) rotate(-9deg)}}
+@media(prefers-reduced-motion:reduce){.transition-clip{display:none!important}}
 
 </style>
 </head>
@@ -259,9 +267,10 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
 
 
 <div class="transition-clip" id="transitionClip" aria-hidden="true">
- <div class="clip-skyline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
- <div class="clip-road"></div><div class="clip-bus"></div><div class="clip-light"></div>
- <div class="clip-label" id="clipLabel">MOVING TO THE NEXT PAGE</div>
+ <div class="clip-stage">
+  <div class="clip-streaks"><i></i><i></i><i></i></div>
+  <div class="clip-object" id="clipObject"></div>
+ </div>
 </div>
 
 <div class="cinema" id="cinemaIntro" aria-label="Animated opening scene">
@@ -377,17 +386,22 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
  }
  let clipTimer=0;
  const transitionClip=document.getElementById('transitionClip');
- const clipLabel=document.getElementById('clipLabel');
+ const clipObject=document.getElementById('clipObject');
+ const clipScenes=[
+  '<div class="clip-bus"></div>',
+  '<div class="clip-ticket">CASE 001</div>',
+  '<div class="clip-lens"></div>',
+  '<div class="clip-arrow"></div>',
+  '<div class="clip-shutter"></div>'
+ ];
  function playTransition(target){
-  if(reduceMotion || !transitionClip)return;
+  if(reduceMotion || !transitionClip || !clipObject)return;
   clearTimeout(clipTimer);
-  transitionClip.classList.remove('play','clip-window','clip-night');
+  transitionClip.className='transition-clip v'+(target%clipScenes.length);
+  clipObject.innerHTML=clipScenes[target%clipScenes.length];
   void transitionClip.offsetWidth;
-  const style=target%3===0?'clip-night':target%3===1?'clip-window':'clip-road';
-  if(style!=='clip-road')transitionClip.classList.add(style);
-  clipLabel.textContent=['A MOMENT BETWEEN PAGES','THE STORY MOVES ON','NEXT PART OF THE CASE'][target%3];
   transitionClip.classList.add('play');
-  clipTimer=window.setTimeout(()=>transitionClip.classList.remove('play','clip-window','clip-night'),900);
+  clipTimer=window.setTimeout(()=>transitionClip.classList.remove('play'),590);
  }
  function show(index){
   const next=Math.max(0,Math.min(steps.length-1,index));
