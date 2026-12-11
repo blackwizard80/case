@@ -57,14 +57,63 @@ button{font:inherit;cursor:pointer;border:0}
 .footer{text-align:center;color:#647b98;font-size:10px;letter-spacing:.14em;margin-top:13px}
 @media(max-width:480px){body{padding:12px}.card{min-height:540px;border-radius:20px}.choices{grid-template-columns:1fr}.scene{height:215px}.actions{margin-top:22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* cinematic animated home + ambient background */
+body{background:#070b19}
+.ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 0%,#1c3158 0,transparent 48%),linear-gradient(145deg,#070b19,#0a1024 55%,#100d25)}
+.aurora{position:absolute;width:75vw;height:55vw;min-width:420px;min-height:320px;filter:blur(75px);opacity:.22;border-radius:50%;animation:auroraDrift 16s ease-in-out infinite alternate}
+.a1{background:#267ea9;top:-25%;left:-18%}.a2{background:#7144b5;right:-25%;bottom:-25%;animation-delay:-7s}
+.orb{position:absolute;border-radius:50%;border:1px solid #9beaff35;box-shadow:0 0 45px #7ddfff12,inset 0 0 35px #7ddfff0b;animation:floatOrb 10s ease-in-out infinite}
+.orb1{width:180px;height:180px;left:7%;top:24%}.orb2{width:95px;height:95px;right:9%;top:15%;animation-delay:-4s}
+.stars{position:absolute;inset:0;opacity:.42;background-image:radial-gradient(#d6f4ff 1px,transparent 1.5px),radial-gradient(#a7baff 1px,transparent 1.5px);background-size:83px 83px,137px 137px;background-position:0 0,31px 47px;animation:starSlide 35s linear infinite}
+@keyframes auroraDrift{from{transform:translate3d(-3%,0,0) rotate(-8deg)}to{transform:translate3d(8%,9%,0) rotate(12deg)}}
+@keyframes floatOrb{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(12deg)}}
+@keyframes starSlide{to{background-position:83px 83px,168px 184px}}
+.card{background:linear-gradient(145deg,rgba(17,29,53,.86),rgba(8,15,32,.91));backdrop-filter:blur(18px);border-color:#7898c044;box-shadow:0 28px 100px #0009,0 0 55px #55c9ff0b}
+.card:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(120deg,#a4ecff0b,transparent 32%,transparent 70%,#a98cff0a)}
+.home{min-height:510px;display:none;position:relative;overflow:hidden;padding-top:36px}
+.home.active{display:flex;flex-direction:column;justify-content:center}
+.home-title{font-size:clamp(43px,10vw,72px);line-height:.99;letter-spacing:-.065em;margin:4px 0 20px;text-shadow:0 0 35px #8be8ff22;animation:titleReveal .9s cubic-bezier(.2,.8,.2,1) both}
+.home-title span{background:linear-gradient(95deg,#eafaff 0%,#8be8ff 42%,#c4a8ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes titleReveal{from{opacity:0;transform:translateY(18px);letter-spacing:-.09em;filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+.home-subtitle{max-width:390px;font-size:15px;color:#b6c8e2;animation:enter .8s .16s both}
+.home-glow{position:absolute;width:210px;height:210px;right:5%;top:12%;display:grid;place-items:center;opacity:.85;pointer-events:none}
+.orbit{position:absolute;border:1px solid #8be8ff4a;border-radius:50%;inset:0;box-shadow:0 0 28px #8be8ff13;animation:orbitSpin 14s linear infinite}
+.orbit:after{content:"";position:absolute;width:8px;height:8px;background:#9cf1ff;border-radius:50%;top:19px;left:29px;box-shadow:0 0 17px #9cf1ff}
+.orbit-two{inset:22px;border-color:#c4a8ff55;transform:rotate(55deg);animation-duration:10s;animation-direction:reverse}
+.orbit-two:after{background:#c5a6ff;top:auto;left:auto;right:12px;bottom:25px;box-shadow:0 0 17px #c5a6ff}
+.orbit-core{width:72px;height:72px;border-radius:24px;display:grid;place-items:center;font-size:34px;color:#e4faff;background:linear-gradient(145deg,#8be8ff38,#c5a6ff24);border:1px solid #b5eaff66;box-shadow:0 0 45px #8be8ff25,inset 0 0 25px #fff1;animation:corePulse 3s ease-in-out infinite}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}@keyframes corePulse{50%{transform:scale(1.08);box-shadow:0 0 65px #8be8ff44}}
+.home-bottom{display:flex;align-items:center;gap:9px;color:#8ea6c5;font-size:9px;letter-spacing:.16em;font-weight:800;margin-top:28px}
+.live-dot{width:7px;height:7px;background:#7fffd0;border-radius:50%;box-shadow:0 0 12px #7fffd0;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35;transform:scale(.7)}}
+.home-line{height:1px;flex:1;background:linear-gradient(90deg,#8be8ff55,transparent)}
+.home-actions{margin-top:32px}
+.start-button{min-width:190px;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:15px 19px;box-shadow:0 0 0 1px #d8f8ff44,0 10px 32px #56caff35;animation:buttonGlow 3s ease-in-out infinite}
+.start-button span{font-size:18px}
+@keyframes buttonGlow{50%{box-shadow:0 0 0 5px #8be8ff0b,0 12px 42px #56caff4a}}
+.next:active,.choice:active{transform:scale(.97)}
+@media(max-width:480px){.home-glow{width:125px;height:125px;right:2%;top:12%;opacity:.55}.home-glow .orbit-core{width:50px;height:50px;border-radius:17px;font-size:25px}.home-title{font-size:clamp(42px,12vw,58px);margin-top:25px}.home{min-height:540px}.home-actions{align-items:flex-start;flex-direction:column}.start-button{width:100%}.home-bottom{font-size:8px;letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){.ambient *,.home *{animation:none!important}}
+
 </style>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="orb orb1"></div><div class="orb orb2"></div><div class="stars"></div></div>
 <main class="shell">
- <div class="top"><span class="brand">BUVINDU CASE FILE</span><span id="counter">FILE 01 / 05</span></div>
+ <div class="top"><span class="brand">BUVINDU CASE FILE</span><span id="counter">WELCOME · 00 / 06</span></div>
  <div class="progress"><span id="bar"></span></div>
  <section class="card" aria-live="polite">
-  <article class="step active">
+  <article class="step active home">
+   <div class="home-glow" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core">✦</div></div>
+   <div class="kicker">A little something for you</div>
+   <div class="stamp">A PERSONAL CASE FILE · 001</div>
+   <h1 class="home-title">BUVINDU<br><span>CASE FILE</span></h1>
+   <p class="home-subtitle">One tiny missed moment. One little explanation. A case worth opening.</p>
+   <div class="home-bottom"><span class="live-dot"></span> PRIVATE INVESTIGATION <span class="home-line"></span> <span>READY TO BEGIN</span></div>
+   <div class="actions home-actions"><span class="muted">Take a look inside…</span><button class="next start-button" data-next>START THE CASE <span>↗</span></button></div>
+  </article>
+  <article class="step">
    <div class="kicker">A tiny case investigation</div>
    <div class="stamp">CASE FILE 001 · NOT A BIG DEAL</div>
    <h1>The Missed<br>Goodbye.</h1>
@@ -127,7 +176,7 @@ button{font:inherit;cursor:pointer;border:0}
   current=Math.max(0,Math.min(steps.length-1,index));
   steps.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',i===current?'false':'true')});
   bar.style.width=((current+1)/steps.length*100)+'%';
-  counter.textContent='FILE '+String(current+1).padStart(2,'0')+' / 05';
+  counter.textContent=current===0?'WELCOME · 00 / '+String(steps.length-1).padStart(2,'0'):'FILE '+String(current).padStart(2,'0')+' / '+String(steps.length-1).padStart(2,'0');
  }
  document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(current+1)));
  document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(current-1)));
