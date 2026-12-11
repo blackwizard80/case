@@ -191,6 +191,101 @@ p{font-size:15px;line-height:1.8;color:#c0cde1;max-width:600px}
  .typed-char{opacity:1;animation:none!important}
 }
 
+
+/* Mobile-first layout and performance pass */
+html{min-height:100%;background:#050916;scroll-behavior:smooth}
+body{
+ min-height:100svh;height:auto;overflow-x:hidden;overflow-y:auto;
+ display:flex;align-items:center;justify-content:center;
+ padding:max(12px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));
+}
+.shell{width:min(100%,720px);margin:auto}
+.top{gap:10px;flex-wrap:wrap;font-size:clamp(8px,2.3vw,10px);letter-spacing:.13em}
+.brand{white-space:nowrap}
+#counter{white-space:nowrap}
+.case-meta{font-size:8px;letter-spacing:.12em}
+.card{
+ min-height:0;height:auto;overflow:visible;
+ padding:clamp(22px,5vw,46px);
+ border-radius:24px;
+}
+.step{min-height:0}
+.home{min-height:0;padding:clamp(18px,4vw,34px) 0}
+.home.active{display:flex}
+.home-title{overflow-wrap:anywhere}
+.home-glow{pointer-events:none}
+.actions{margin-top:24px;gap:12px}
+.actions button{min-height:46px}
+.next,.choice,.back{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.next,.choice{min-height:48px}
+.choice{text-align:left;line-height:1.4}
+.fun-card{display:flex;align-items:center;gap:13px}
+.fun-card>div{min-width:0;flex:1}
+.fun-card strong,.fun-card small{display:block}
+.fun-card strong{font-size:12px;line-height:1.45}
+.fun-card small{font-size:11px;color:#aebed5;line-height:1.55;margin-top:4px}
+.scene{width:100%;height:clamp(190px,52vw,255px)}
+.scene-label{padding:0 8px;font-size:clamp(8px,2.2vw,10px)}
+p{overflow-wrap:break-word}
+.typed-char{animation-duration:.1s}
+@media(max-width:600px){
+ body{display:block;padding:12px 12px max(18px,env(safe-area-inset-bottom))}
+ .shell{width:100%;max-width:470px;margin:0 auto}
+ .top{margin:4px 2px 11px;font-size:8px;letter-spacing:.1em}
+ .case-meta{margin:0 3px 10px;font-size:7px;letter-spacing:.06em}
+ .case-meta span:last-child{display:none}
+ .card{padding:23px 19px 22px;border-radius:20px}
+ .step{min-height:0}
+ .home{min-height:0;padding:15px 0 7px}
+ .home-glow{width:108px;height:108px;right:-4px;top:0;opacity:.35}
+ .home-title{font-size:clamp(43px,13vw,62px);line-height:.94;margin:26px 0 19px;max-width:100%}
+ .home-subtitle{font-size:14px;line-height:1.7;max-width:100%;padding-right:3px}
+ .home-bottom{margin-top:24px;gap:7px;font-size:7px;letter-spacing:.08em}
+ .home-actions{margin-top:23px;display:flex;flex-direction:column;align-items:stretch;gap:9px}
+ .home-actions .muted{font-size:11px}
+ .start-button{width:100%;min-height:52px;justify-content:space-between}
+ h1{font-size:clamp(39px,11vw,58px);line-height:1}
+ h2{font-size:clamp(29px,8.5vw,41px);line-height:1.08}
+ .kicker{font-size:9px;letter-spacing:.16em;margin-bottom:15px}
+ .stamp{font-size:8px;letter-spacing:.1em;margin:2px 0 19px}
+ p{font-size:14px;line-height:1.72;margin-bottom:14px}
+ .muted{font-size:12px;line-height:1.6}
+ .fun-card{padding:14px 12px;gap:10px}
+ .fun-emoji{width:38px;height:38px;flex:0 0 38px}
+ .sparkle{font-size:13px}
+ .scene{height:205px;margin:16px 0}
+ .window{left:8%;right:8%;height:105px;top:35px}
+ .passenger{transform-origin:bottom center}
+ .scene:before{font-size:8px;letter-spacing:.1em;left:10px}
+ .choices{grid-template-columns:1fr;gap:9px;margin-top:17px}
+ .choice{min-height:50px;padding:13px 15px;font-size:13px}
+ .note{font-size:12px;line-height:1.6;margin:16px 0;padding:12px 13px}
+ .bigicon{width:58px;height:58px;border-radius:17px;font-size:34px;margin:8px 0 17px}
+ .final{font-size:clamp(18px,5vw,22px);line-height:1.55}
+ .actions{margin-top:21px;display:flex;align-items:center}
+ .actions .next{min-width:0;padding:13px 16px;flex:0 0 auto}
+ .actions .back{padding:10px 5px}
+ .final-step .choices{margin-top:17px}
+ .footer{font-size:8px;letter-spacing:.12em;margin:12px 0 2px}
+}
+@media(max-width:360px){
+ body{padding-left:9px;padding-right:9px}
+ .card{padding:20px 15px}
+ .home-title{font-size:43px}
+ .home-bottom{letter-spacing:.035em}
+ .actions .next{padding:12px 12px;font-size:10px}
+ .kicker{letter-spacing:.11em}
+}
+@media(min-width:601px) and (max-height:760px){
+ body{align-items:flex-start}
+ .card{padding-top:28px;padding-bottom:28px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .shell,.aurora,.orb,.orbit,.orbit-core,.home-title span,.bigicon,.outside,.sun,.step,.typed-char{animation:none!important;transition:none!important;filter:none!important}
+ .typed-char{opacity:1}
+}
+
 </style>
 </head>
 <body>
@@ -205,23 +300,23 @@ p{font-size:15px;line-height:1.8;color:#c0cde1;max-width:600px}
    <div class="kicker">A quick message, just for you</div>
    <div class="stamp">A PERSONAL CASE FILE · 001</div>
    <h1 class="home-title">BUVINDU<br><span>CASE FILE</span></h1>
-   <p class="home-subtitle">I think I owe you an explanation about that bus ride. Nothing dramatic — just something I should've said properly.</p>
+   <p class="home-subtitle">There's something small from the bus ride I wanted to clear up. I should've said this sooner.</p>
    <div class="home-bottom"><span class="live-dot"></span> PRIVATE INVESTIGATION <span class="home-line"></span> <span>READY TO BEGIN</span></div>
    <div class="actions home-actions"><span class="muted">A short explanation awaits…</span><button class="next start-button" data-next>START THE CASE <span>↗</span></button></div>
   </article>
   <article class="step">
-   <div class="kicker">A tiny case investigation</div>
-   <div class="stamp">CASE FILE 001 · NOT A BIG DEAL</div>
+   <div class="kicker">Before I explain</div>
+   <div class="stamp">A QUICK NOTE · FROM ME TO YOU</div>
    <h1>The Missed<br>Goodbye.</h1>
-   <p>Let's get one thing straight: I wasn't trying to ignore you. But I can see how that moment might have looked from your side.</p>
-   <div class="fun-card"><span class="fun-emoji">✦</span><div><strong>THE SITUATION: ONE MISSED GOODBYE</strong><small>Simple explanation. No excuses. No big dramatic scene.</small></div><span class="sparkle">✦</span></div>
+   <p>I wanted to explain what happened when you tried to say goodbye. I wasn't ignoring you — I genuinely didn't realise you were saying bye.</p>
+   <div class="fun-card"><span class="fun-emoji">✦</span><div><strong>JUST ONE MISSED MOMENT</strong><small>A simple explanation, and a genuine apology.</small></div><span class="sparkle">✦</span></div>
    <p class="muted">Here's what actually happened, from my side.</p>
    <div class="actions"><button class="back" data-back>← Home</button><button class="next" data-next>Let's rewind →</button></div>
   </article>
   <article class="step">
-   <div class="kicker">01 / Scene reconstruction</div>
+   <div class="kicker">01 / What happened</div>
    <h2>What happened?</h2>
-   <p>We were both on the bus. You turned to say goodbye, but I didn't catch that you were looking over. I only realised afterwards that I'd missed it.</p>
+   <p>We were both on the bus. You looked over to say goodbye, but I didn't notice at the time. I only realised later that I'd missed your goodbye.</p>
    <div class="scene" role="img" aria-label="Two people inside the same bus, with one looking toward the other">
     <div class="window"><div class="outside"></div><div class="sun"></div></div>
     <div class="rail"></div>
@@ -229,13 +324,13 @@ p{font-size:15px;line-height:1.8;color:#c0cde1;max-width:600px}
     <div class="passenger passenger-two"><div class="head"><div class="hair"></div></div><div class="bodyshape"></div></div>
     <div class="seat left"></div><div class="seat right"></div><div class="scene-label">SAME BUS · SAME MOMENT · MISSED CONNECTION</div>
    </div>
-   <p class="muted">That's the whole moment. I was there, but I didn't realise you were trying to say bye.</p>
+   <p class="muted">I was on the same bus, but I missed the moment when you tried to say goodbye.</p>
    <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>Next →</button></div>
   </article>
   <article class="step">
-   <div class="kicker">02 / One quick question</div>
-   <h2>Did it seem like I saw you and ignored you?</h2>
-   <p>I get why it could've felt that way. If I were in your place, I might've wondered the same thing.</p>
+   <div class="kicker">02 / Your side of it</div>
+   <h2>Did it feel like I ignored you?</h2>
+   <p>I can understand why it might have looked that way from your side.</p>
    <div class="choices">
     <button class="choice" data-choice="A little, yes">A little, yes</button>
     <button class="choice" data-choice="Not really">Not really</button>
@@ -244,37 +339,37 @@ p{font-size:15px;line-height:1.8;color:#c0cde1;max-width:600px}
    <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>Continue →</button></div>
   </article>
   <article class="step">
-   <div class="kicker">03 / Actual explanation</div>
+   <div class="kicker">03 / My explanation</div>
    <h2>Here's what actually happened.</h2>
    <div class="bigicon">🤦</div>
-   <p class="final">I honestly didn't notice you looking over. I wasn't avoiding you or choosing not to say goodbye. I just missed the moment, and I'm sorry it made you feel ignored.</p>
-   <div class="note">You were trying to say goodbye, and I should've noticed. I'm genuinely sorry I didn't.</div>
-   <p class="muted">That's an explanation, not an excuse. I still should've been more aware.</p>
+   <p class="final">I honestly didn't notice you looking over. I wasn't avoiding you — I simply missed the moment. I'm sorry it came across as me ignoring you.</p>
+   <div class="note">You were trying to say goodbye. I should've noticed, and I'm genuinely sorry I didn't.</div>
+   <p class="muted">I don't expect that explanation to undo how it felt. I just wanted you to know the truth.</p>
    <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>Final page →</button></div>
   </article>
   <article class="step">
-   <div class="kicker">04 / What I want you to know</div>
+   <div class="kicker">04 / One more thing</div>
    <div class="bigicon">✦</div>
    <h2>I hope you know this.</h2>
-   <p class="final">I do value our friendship, and I don't want one awkward missed moment to make you think otherwise. Next time, you'll definitely get that proper goodbye.</p>
-   <div class="note">A proper goodbye next time. And this time, no missed signals.</div>
-   <p class="muted">I didn't mean to make you feel overlooked. I just wanted to make that clear.</p>
+   <p class="final">I enjoy talking with you, and I appreciate our friendship. I wouldn't deliberately ignore you. Next time, I'll make sure I say goodbye properly.</p>
+   <div class="note">Next time: a proper goodbye, with no missed moment.</div>
+   <p class="muted">I just didn't want you to be left thinking I didn't care enough to say bye.</p>
    <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>One last thing →</button></div>
   </article>
   <article class="step final-step">
-   <div class="kicker">05 / Over to you</div>
+   <div class="kicker">05 / Before you go</div>
    <div class="bigicon final-bloom">✓</div>
-   <h2>That's all I wanted to say.</h2>
-   <p class="final">I'm sorry I missed your goodbye. I hope we're good — and next time, I'll make sure I don't miss it.</p>
+   <h2>One last thing.</h2>
+   <p class="final">I'm sorry I missed your goodbye. I hope this clears things up. You deserved a proper bye, and I'll make sure you get one next time.</p>
    <div class="choices">
-    <button class="choice" data-finish="We're good">We're good ✔</button>
-    <button class="choice" data-finish="Still a little annoyed">Still a little annoyed</button>
+    <button class="choice" data-finish="It's okay">It's okay ✔</button>
+    <button class="choice" data-finish="I'm still annoyed">I'm still a little annoyed</button>
    </div>
-   <div class="note" id="finishNote">No pressure to reply a certain way. I just wanted to apologise properly.</div>
+   <div class="note" id="finishNote">You don't have to choose an answer. I just wanted to say sorry properly.</div>
    <div class="actions"><button class="back" data-back>← Back</button><button class="next" id="restart">Review the case ↻</button></div>
   </article>
  </section>
- <div class="footer">END OF FILE · MESSAGE DELIVERED · NO DRAMA</div>
+ <div class="footer">THAT'S THE MESSAGE · THANKS FOR READING</div>
 </main>
 <script>
 (()=> {
@@ -297,7 +392,7 @@ p{font-size:15px;line-height:1.8;color:#c0cde1;max-width:600px}
      const span=document.createElement('span');
      span.className='typed-char';
      span.textContent=ch;
-     span.style.animationDelay=(blockIndex*95+charIndex*13)+'ms';
+     span.style.animationDelay=Math.min(blockIndex*55+charIndex*7,850)+'ms';
      charIndex++;
      frag.appendChild(span);
     });
@@ -309,7 +404,8 @@ p{font-size:15px;line-height:1.8;color:#c0cde1;max-width:600px}
   current=Math.max(0,Math.min(steps.length-1,index));
   steps.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',i===current?'false':'true')});
   bar.style.width=((current+1)/steps.length*100)+'%';
-  counter.textContent=current===0?'WELCOME · 00 / '+String(steps.length-1).padStart(2,'0'):'FILE '+String(current).padStart(2,'0')+' / '+String(steps.length-1).padStart(2,'0');
+  counter.textContent=current===0?'WELCOME · 00 / '+String(steps.length-1).padStart(2,'0'):'PAGE '+String(current).padStart(2,'0')+' / '+String(steps.length-1).padStart(2,'0');
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
   typeStep(steps[current]);
  }
  document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(current+1)));
