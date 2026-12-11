@@ -304,7 +304,8 @@ body{background:#070b19}
   gameScore++;document.getElementById('gameScore').textContent=String(gameScore);moveTarget();
  });
  gameContinue.addEventListener('click',()=>{if(!gameContinue.disabled)show(current+1)});
-\n const giftBtn=document.getElementById('revealGift');
+
+ const giftBtn=document.getElementById('revealGift');
  if(giftBtn) giftBtn.addEventListener('click',()=>{
   const note=document.getElementById('giftNote');
   note.textContent='BONUS UNLOCKED: +100 GOODBYE POINTS. Redeemable for one proper bye next time. 🏆';
