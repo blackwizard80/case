@@ -28,10 +28,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;ba
 .step.active{display:block;animation:pageIn .22s ease-out both}
 @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .kicker{margin:0 0 16px;color:var(--cyan);font-size:10px;font-weight:850;letter-spacing:.2em;text-transform:uppercase}
-h1,h2{margin:0 0 17px;line-height:1.06;letter-spacing:-.04em;text-wrap:balance;font-family:"Palatino Linotype","Book Antiqua",Georgia,serif;font-weight:700}
+h1,h2{margin:0 0 17px;line-height:1.08;letter-spacing:-.045em;text-wrap:balance;font-family:"Avenir Next","Segoe UI",Roboto,Arial,sans-serif;font-weight:800}
 h1{font-size:clamp(42px,9vw,72px)}
 h2{font-size:clamp(30px,6.5vw,47px)}
-p{max-width:590px;margin:0 0 16px;color:#c5d2e5;font-family:"Trebuchet MS","Segoe UI",sans-serif;font-size:15px;line-height:1.8;letter-spacing:.008em}
+p{max-width:590px;margin:0 0 16px;color:#d0dced;font-family:"Avenir Next","Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.82;letter-spacing:.005em;font-weight:450}
 .muted{color:var(--muted);font-size:12px}
 .stamp{display:inline-flex;margin:3px 0 22px;padding:6px 10px;border:1px solid #82e6f54d;border-radius:6px;color:#a9f1fb;background:#82e6f50b;font-size:9px;font-weight:800;letter-spacing:.13em}
 .home{padding:12px 0 5px}
@@ -266,6 +266,15 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
 .type-line.type-reveal{animation:typeFade .72s ease both}
 @keyframes typeFade{from{opacity:.28;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.type-line.type-reveal{animation:none}}
+
+/* Modern readable type + gentle word-by-word fade */
+.kicker-emoji{font-size:15px;line-height:1;letter-spacing:0}
+.reveal-word{display:inline;opacity:0;animation:wordArrive .58s cubic-bezier(.2,.7,.25,1) forwards}
+@keyframes wordArrive{0%{opacity:0;transform:translateY(7px);filter:blur(2px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0);filter:none}}
+.type-line.type-reveal{animation:none}
+.fun-emoji{font-size:22px}
+@media(max-width:600px){p{font-size:14px;line-height:1.78}.reveal-word{animation-duration:.52s}.kicker-emoji{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.reveal-word{opacity:1;animation:none}}
 </style>
 </head>
 <body>
@@ -302,16 +311,16 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
    <div class="actions home-actions"><span class="muted">A short explanation awaits…</span><button class="next start-button" data-next>START THE CASE <span>↗</span></button></div>
   </article>
   <article class="step">
-   <div class="kicker">Before I explain</div>
+   <div class="kicker"><span class="kicker-emoji" aria-hidden="true">🚌</span> Before I explain</div>
    <div class="stamp">A QUICK NOTE · FROM ME TO YOU</div>
    <h1>The Missed<br>Goodbye.</h1>
    <p class="type-line">I wanted to explain what happened when you tried to say goodbye. I wasn't ignoring you — I genuinely didn't realise you were saying bye.</p>
-   <div class="fun-card"><span class="fun-emoji" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8"/><path d="M3 16h18l-1 3H4l-1-3Z"/><path d="M7 10h4m2 0h4M7 19v2m10-2v2"/></svg></span><div><strong>JUST ONE MISSED MOMENT</strong><small>A simple explanation, and a genuine apology.</small></div></div>
+   <div class="fun-card"><span class="fun-emoji" aria-hidden="true">🚌</span><div><strong>JUST ONE MISSED MOMENT</strong><small>A simple explanation, and a genuine apology.</small></div></div>
    <p class="muted">Here's what actually happened, from my side.</p>
    <div class="actions"><button class="back" data-back>← Home</button><button class="next" data-next>Let's rewind →</button></div>
   </article>
   <article class="step">
-   <div class="kicker">01 / What happened</div>
+   <div class="kicker"><span class="kicker-emoji" aria-hidden="true">👀</span> 01 / What happened</div>
    <h2>What happened?</h2>
    <p class="type-line">We were both on the bus. You looked over to say goodbye, but I didn't notice at the time. I only realised later that I'd missed your goodbye.</p>
    <div class="scene" role="img" aria-label="Two people inside the same bus, with one looking toward the other">
@@ -319,13 +328,13 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
     <div class="rail"></div>
     <div class="passenger passenger-one"><div class="head"><div class="hair"></div></div><div class="bodyshape"></div></div>
     <div class="passenger passenger-two"><div class="head"><div class="hair"></div></div><div class="bodyshape"></div></div>
-    <div class="seat left"></div><div class="seat right"></div><div class="scene-label">SAME BUS · SAME MOMENT · MISSED CONNECTION</div>
+    <div class="seat left"></div><div class="seat right"></div><div class="scene-label">🚌 SAME BUS · SAME MOMENT · MISSED CONNECTION</div>
    </div>
    <p class="muted">I was on the same bus, but I missed the moment when you tried to say goodbye.</p>
    <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>Next →</button></div>
   </article>
   <article class="step">
-   <div class="kicker">02 / Your side of it</div>
+   <div class="kicker"><span class="kicker-emoji" aria-hidden="true">💬</span> 02 / Your side of it</div>
    <h2>Did it feel like I ignored you?</h2>
    <p class="type-line">I can understand why it might have looked that way from your side.</p>
    <div class="choices">
@@ -336,7 +345,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
    <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>Continue →</button></div>
   </article>
   <article class="step">
-   <div class="kicker">03 / My explanation</div>
+   <div class="kicker"><span class="kicker-emoji" aria-hidden="true">📝</span> 03 / My explanation</div>
    <h2>Here's what actually happened.</h2>
    <div class="bigicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></div>
    <p class="final type-line">I honestly didn't notice you looking over. I wasn't avoiding you — I simply missed the moment. I'm sorry it came across as me ignoring you.</p>
@@ -345,7 +354,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
    <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>Final page →</button></div>
   </article>
   <article class="step">
-   <div class="kicker">04 / One more thing</div>
+   <div class="kicker"><span class="kicker-emoji" aria-hidden="true">🤝</span> 04 / One more thing</div>
    <div class="bigicon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
    <h2>I hope you know this.</h2>
    <p class="final type-line">I enjoy talking with you, and I appreciate our friendship. I wouldn't deliberately ignore you. Next time, I'll make sure I say goodbye properly.</p>
@@ -354,7 +363,7 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
    <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>One last thing →</button></div>
   </article>
   <article class="step final-step">
-   <div class="kicker">05 / Before you go</div>
+   <div class="kicker"><span class="kicker-emoji" aria-hidden="true">✅</span> 05 / Before you go</div>
    <div class="bigicon final-bloom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="10"/></svg></div>
    <h2>One last thing.</h2>
    <p class="final type-line">I'm sorry I missed your goodbye. I hope this clears things up. You deserved a proper bye, and I'll make sure you get one next time.</p>
@@ -385,10 +394,22 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
   const full=target.dataset.fullText;
   if(reduceMotion){target.textContent=full;return;}
   target.textContent='';
-  let i=0;
-  target.classList.remove("type-reveal");void target.offsetWidth;target.classList.add("type-reveal");
-  const tick=()=>{if(run!==typingRun)return;target.textContent=full.slice(0,i++);if(i<=full.length)setTimeout(tick,21);};
-  tick();
+  target.setAttribute('aria-label',full);
+  target.classList.remove('type-reveal');void target.offsetWidth;target.classList.add('type-reveal');
+  const parts=full.split(/(\s+)/);
+  let wordIndex=0;
+  const fragment=document.createDocumentFragment();
+  parts.forEach(part=>{
+   if(!part)return;
+   if(/^\s+$/.test(part)){fragment.appendChild(document.createTextNode(part));return;}
+   const word=document.createElement('span');
+   word.className='reveal-word';
+   word.textContent=part;
+   word.style.animationDelay=(wordIndex*.105)+'s';
+   fragment.appendChild(word);
+   wordIndex++;
+  });
+  if(run===typingRun)target.appendChild(fragment);
  }
  let clipTimer=0;
  const transitionClip=document.getElementById('transitionClip');
