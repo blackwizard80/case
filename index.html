@@ -300,6 +300,48 @@ body{background:radial-gradient(ellipse at 12% 5%,#16405b66,transparent 38%),rad
 @media(max-width:600px){.scene{border-color:#d68ab966}}
 
 
+/* One-use transition scenes: every visual is played once per visit */
+.clip-pink-sweep{width:170px;height:5px;position:relative;background:linear-gradient(90deg,transparent,#f2a5d0,#82e6f5,transparent);box-shadow:0 0 28px #f2a5d077;animation:pinkSweep .8s cubic-bezier(.2,.7,.2,1) both}
+.clip-pink-sweep i{position:absolute;top:-18px;width:2px;height:42px;background:#ffe6f4;opacity:.7}
+.clip-pink-sweep i:nth-child(1){left:20%;transform:rotate(25deg)}.clip-pink-sweep i:nth-child(2){left:50%;transform:rotate(25deg)}.clip-pink-sweep i:nth-child(3){left:80%;transform:rotate(25deg)}
+@keyframes pinkSweep{from{transform:translateX(-150vw) scaleX(.3);opacity:0}to{transform:translateX(0) scaleX(1);opacity:1}}
+.clip-rings{width:112px;height:112px;position:relative}
+.clip-rings i{position:absolute;inset:0;border:2px solid #bdeeff;border-radius:50%;animation:ringBurst .82s cubic-bezier(.15,.75,.25,1) both}
+.clip-rings i:nth-child(2){animation-delay:.1s;border-color:#f2a5d0}
+.clip-rings i:nth-child(3){animation-delay:.2s;border-style:dashed}
+@keyframes ringBurst{from{transform:scale(.08);opacity:0}65%{opacity:1}to{transform:scale(1.18);opacity:0}}
+.clip-scan{width:190px;height:100px;position:relative;border:1px solid #a9e8f355;border-radius:9px;background:repeating-linear-gradient(0deg,#82e6f509 0 9px,transparent 9px 18px);display:grid;place-items:center;color:#ffd9ec;font-size:11px;font-weight:900;letter-spacing:.25em;animation:scanPop .78s ease both}
+.clip-scan i{position:absolute;left:0;right:0;height:1px;background:#f2a5d0;box-shadow:0 0 12px #f2a5d0;animation:scanLine .7s ease-in-out both}
+.clip-scan i:nth-child(1){top:15%}.clip-scan i:nth-child(2){top:50%;animation-delay:.08s}.clip-scan i:nth-child(3){top:85%;animation-delay:.16s}
+@keyframes scanPop{from{transform:scale(.65);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes scanLine{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1)}}
+.transition-clip.v5{background:linear-gradient(110deg,#160e25,#3b2342 50%,#081426)}
+.transition-clip.v6{background:radial-gradient(circle,#382447,#091426 70%)}
+.transition-clip.v7{background:repeating-linear-gradient(0deg,#101b30 0 12px,#16283e 12px 24px)}
+@media(max-width:600px){.clip-rings{transform:scale(.82)}.clip-scan{transform:scale(.88)}}
+@media(prefers-reduced-motion:reduce){.clip-pink-sweep,.clip-rings,.clip-scan{animation:none!important}}
+
+/* Dedicated final transition + staggered closing typography */
+.ending-transition{position:fixed;inset:0;z-index:99;display:grid;place-items:center;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none;background:radial-gradient(ellipse at center,#263a55,#080d1b 72%);color:#f5e5f0}
+.ending-transition.play{visibility:visible;animation:closingCurtain .82s cubic-bezier(.2,.75,.25,1) both}
+.ending-transition>span{position:relative;z-index:2;font-size:10px;font-weight:900;letter-spacing:.42em;animation:closingLabel .65s ease both}
+.end-transition-ring{position:absolute;width:24vmax;height:24vmax;min-width:170px;min-height:170px;border:1px solid #f2a5d088;border-radius:50%;box-shadow:0 0 0 22px #82e6f510,0 0 0 48px #f2a5d00b;animation:closingRing .82s cubic-bezier(.15,.75,.25,1) both}
+.end-transition-bar{position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#f2a5d033 49%,#82e6f522 53%,transparent 66%);transform:translateX(-110%);animation:closingBar .82s ease both}
+@keyframes closingCurtain{0%{opacity:0}18%,78%{opacity:1}100%{opacity:0}}
+@keyframes closingRing{from{transform:scale(.08) rotate(-35deg);opacity:0}65%{opacity:1}to{transform:scale(3.8) rotate(18deg);opacity:0}}
+@keyframes closingBar{to{transform:translateX(110%)}}
+@keyframes closingLabel{from{opacity:0;letter-spacing:.8em;transform:translateY(8px)}to{opacity:1;letter-spacing:.42em;transform:translateY(0)}}
+.ending-screen.show .ending-mark{animation:endingBadge .8s .12s cubic-bezier(.2,.8,.25,1) both}
+@keyframes endingBadge{from{opacity:0;transform:rotateY(85deg) scale(.65)}to{opacity:1;transform:rotateY(0) scale(1)}}
+.ending-screen.show .ending-kicker{animation:endingText .65s .3s ease both}
+.ending-screen.show h1{animation:endingText .78s .48s cubic-bezier(.2,.75,.25,1) both}
+.ending-screen.show h1 span{display:inline-block;animation:endingPink .8s .82s cubic-bezier(.2,.75,.25,1) both}
+.ending-screen.show .ending-content p{animation:endingText .65s 1.02s ease both}
+.ending-screen.show .ending-line{animation:endingText .7s 1.22s ease both}
+.ending-screen.show .ending-foot{animation:endingText .7s 1.42s ease both}
+@keyframes endingText{from{opacity:0;transform:translateY(13px);letter-spacing:.12em}to{opacity:1;transform:translateY(0)}}
+@keyframes endingPink{from{opacity:0;transform:translateY(15px) scale(.94);text-shadow:0 0 0 transparent}to{opacity:1;transform:translateY(0) scale(1);text-shadow:0 0 32px #f2a5d02b}}
+@media(prefers-reduced-motion:reduce){.ending-transition.play,.end-transition-ring,.end-transition-bar,.ending-transition>span,.ending-screen.show .ending-mark,.ending-screen.show .ending-kicker,.ending-screen.show h1,.ending-screen.show h1 span,.ending-screen.show .ending-content p,.ending-screen.show .ending-line,.ending-screen.show .ending-foot{animation:none!important}}
 /* Full-screen, no-navigation closing scene */
 .ending-screen{position:fixed;inset:0;z-index:100;display:none;place-items:center;overflow:hidden;padding:28px 22px;background:radial-gradient(ellipse at 18% 18%,#17445b88,transparent 42%),radial-gradient(ellipse at 83% 78%,#713b665c,transparent 42%),linear-gradient(145deg,#080f20,#11172b 55%,#090d1b);color:#f4f7ff;isolation:isolate}
 .ending-screen:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background-image:linear-gradient(#a6dfff20 1px,transparent 1px),linear-gradient(90deg,#a6dfff20 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
@@ -351,6 +393,7 @@ body.ended:before,body.ended .shell{display:none}
  <button class="cinema-skip" id="skipCinema">SKIP INTRO <span>↗</span></button>
 </div>
 
+<div class="ending-transition" id="endingTransition" aria-hidden="true"><div class="end-transition-ring"></div><div class="end-transition-bar"></div><span>CASE CLOSED</span></div>
 <div class="ending-screen" id="endingScreen" aria-hidden="true">
  <div class="ending-glow ending-glow-one"></div><div class="ending-glow ending-glow-two"></div>
  <div class="ending-orbit orbit-one"></div><div class="ending-orbit orbit-two"></div>
@@ -478,7 +521,7 @@ body.ended:before,body.ended .shell{display:none}
   });
   if(run===typingRun)target.appendChild(fragment);
  }
- let clipTimer=0;
+ let clipTimer=0, transitionIndex=0;
  const transitionClip=document.getElementById('transitionClip');
  const clipObject=document.getElementById('clipObject');
  const clipScenes=[
@@ -486,13 +529,21 @@ body.ended:before,body.ended .shell{display:none}
   '<div class="clip-ticket">CASE 001</div>',
   '<div class="clip-lens"></div>',
   '<div class="clip-arrow"></div>',
-  '<div class="clip-shutter"></div>'
+  '<div class="clip-shutter"></div>',
+  '<div class="clip-pink-sweep"><i></i><i></i><i></i></div>',
+  '<div class="clip-rings"><i></i><i></i><i></i></div>',
+  '<div class="clip-scan"><i></i><i></i><i></i><b>REWIND</b></div>'
  ];
  function playTransition(target){
   if(reduceMotion || !transitionClip || !clipObject)return;
   clearTimeout(clipTimer);
-  transitionClip.className='transition-clip v'+(target%clipScenes.length);
-  clipObject.innerHTML=clipScenes[target%clipScenes.length];
+  if(transitionIndex>=clipScenes.length){
+   transitionClip.className='transition-clip';clipObject.innerHTML='';
+   return;
+  }
+  const scene=transitionIndex++;
+  transitionClip.className='transition-clip v'+scene;
+  clipObject.innerHTML=clipScenes[scene];
   void transitionClip.offsetWidth;
   transitionClip.classList.add('play');
   clipTimer=window.setTimeout(()=>transitionClip.classList.remove('play'),1060);
@@ -523,8 +574,18 @@ body.ended:before,body.ended .shell{display:none}
  document.getElementById('finishCase').addEventListener('click',()=>{
   document.body.classList.add('ended');
   const ending=document.getElementById('endingScreen');
-  ending.classList.add('show');
-  ending.setAttribute('aria-hidden','false');
+  const closing=document.getElementById('endingTransition');
+  if(closing && !reduceMotion){
+   closing.classList.add('play');
+   window.setTimeout(()=>{
+    ending.classList.add('show');
+    ending.setAttribute('aria-hidden','false');
+    closing.classList.remove('play');
+   },820);
+  }else{
+   ending.classList.add('show');
+   ending.setAttribute('aria-hidden','false');
+  }
   document.title='The End — Case File 001';
  });
 
