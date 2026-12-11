@@ -1,111 +1,154 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b17">
-<title>CASE 001 — THE MISSED GOODBYE</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>Buvindu Case File — The Missed Goodbye</title>
 <style>
-:root{--bg:#070b17;--panel:rgba(15,24,44,.78);--line:rgba(126,194,255,.22);--cyan:#8be9ff;--blue:#7aa8ff;--violet:#c1a5ff;--muted:#9aabc9;--white:#f1f6ff;--green:#8af5c1;--red:#ff8d9e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;min-height:100vh}
-#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-3}body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 12% 20%,#1a3c6738,transparent 40%),radial-gradient(ellipse at 90% 75%,#693c8730,transparent 38%);pointer-events:none}
-.scanlines{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.07;background:repeating-linear-gradient(transparent 0 3px,#9fcaff 4px)}
-nav{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,5vw,55px);border-bottom:1px solid #ffffff12;color:var(--muted);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
-.brand{color:var(--cyan);font-weight:800}.live{display:flex;gap:8px;align-items:center}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 13px var(--green);animation:pulse 1.6s infinite}
-@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px var(--green)}}
-main{width:min(920px,calc(100% - 34px));margin:auto}.hero{min-height:86vh;display:grid;place-items:center;text-align:center;position:relative;padding:65px 0}
-.ring{position:absolute;width:min(54vw,270px);aspect-ratio:1;border:1px solid #8be9ff38;border-radius:50%;top:8%;left:50%;transform:translateX(-50%);animation:rotate 28s linear infinite;box-shadow:0 0 55px #4ccaff0b,inset 0 0 45px #4ccaff0a}
-.ring:before,.ring:after{content:"";position:absolute;inset:18px;border:1px dashed #c1a5ff55;border-radius:50%;transform:rotateX(65deg) rotate(25deg)}.ring:after{inset:-12px;transform:rotateY(65deg) rotate(-20deg)}
-@keyframes rotate{to{rotate:360deg}}
-.hero-content{position:relative;margin-top:130px;max-width:760px}.eyebrow,.label{color:var(--cyan);font-size:10px;letter-spacing:.25em;text-transform:uppercase}
-h1{font-size:clamp(39px,8vw,78px);line-height:.97;letter-spacing:-.065em;margin:18px 0;font-weight:850}
-.gradient{background:linear-gradient(100deg,#fff 5%,var(--cyan) 53%,var(--violet));color:transparent;background-clip:text;-webkit-background-clip:text}
-.lead{max-width:590px;margin:0 auto 28px;color:#aab8d3;line-height:1.8;font-size:14px}
-.btn{border:1px solid #8be9ff70;border-radius:999px;background:linear-gradient(110deg,#8be9ff19,#c1a5ff1c);color:var(--white);padding:14px 21px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;cursor:pointer;transition:.25s}
-.btn:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 0 30px #8be9ff26}.micro{font-size:9px;letter-spacing:.14em;color:#657694;margin-top:15px}
-section{padding:46px 0;opacity:0;transform:translateY(25px);transition:.8s ease}section.show{opacity:1;transform:none}
-.panel{border:1px solid var(--line);background:var(--panel);border-radius:21px;padding:clamp(21px,4.5vw,38px);backdrop-filter:blur(17px);box-shadow:0 22px 75px #0004}
-.label{margin-bottom:14px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.tag{font-size:9px;letter-spacing:.12em;color:var(--green);border:1px solid #8af5c144;padding:7px 9px;border-radius:99px}
-h2{font-size:clamp(25px,4.5vw,38px);letter-spacing:-.045em;margin:0 0 13px}p{font-size:14px;line-height:1.85;color:#b2bfd8}
-.evidence{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:23px}
-.tile{padding:16px;border:1px solid #ffffff12;border-radius:14px;background:#ffffff06}.tile b{display:block;color:var(--cyan);font-size:10px;letter-spacing:.1em;margin-bottom:8px}.tile span{font-size:11px;color:var(--muted);line-height:1.6}
-.progress{height:5px;border-radius:9px;background:#ffffff12;overflow:hidden;margin-top:18px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width 1.4s ease}
-.scene{height:230px;position:relative;overflow:hidden;border:1px solid #8be9ff30;border-radius:16px;background:linear-gradient(#101d35,#11182a 65%,#0a1020);margin-top:20px}
-.skyline{position:absolute;bottom:48px;left:0;right:0;height:95px;background:linear-gradient(90deg,transparent 0 4%,#1d2d4a 4% 13%,transparent 13% 17%,#1b2944 17% 25%,transparent 25% 31%,#263957 31% 42%,transparent 42% 47%,#1b2944 47% 57%,transparent 57% 62%,#263957 62% 73%,transparent 73% 79%,#1b2944 79% 89%,transparent 89%);clip-path:polygon(0 35%,10% 35%,10% 0,18% 0,18% 50%,30% 50%,30% 18%,38% 18%,38% 60%,52% 60%,52% 12%,60% 12%,60% 48%,72% 48%,72% 5%,82% 5%,82% 40%,100% 40%,100% 100%,0 100%)}
-.road{position:absolute;bottom:0;height:50px;background:#10182a;width:100%;border-top:1px solid #6f91c344}.road:after{content:"";position:absolute;left:0;right:0;top:24px;border-top:2px dashed #a4b8d955}
-.bus{position:absolute;bottom:50px;left:-190px;width:160px;height:65px;border-radius:9px 13px 5px 5px;background:linear-gradient(140deg,#6bc9e9,#327ba9);border:1px solid #b3f0ff;box-shadow:0 0 20px #5acfff35;animation:busmove 8s ease-in-out infinite}
-.bus:before{content:"";position:absolute;left:13px;top:9px;width:100px;height:24px;border-radius:4px;background:linear-gradient(90deg,#172b47 0 29%,#91d9e8 30% 32%,#172b47 33% 63%,#91d9e8 64% 66%,#172b47 67%);border:1px solid #b6f5ff55}
-.bus:after{content:"";position:absolute;bottom:-7px;left:20px;width:19px;height:19px;border-radius:50%;background:#080d18;border:3px solid #8298b7;box-shadow:96px 0 #080d18,96px 0 0 3px #8298b7}
-@keyframes busmove{0%{left:-190px}48%,65%{left:calc(100% - 170px)}100%{left:110%}}
-.person{position:absolute;bottom:50px;right:16%;width:15px;height:48px;animation:personbob 2s ease-in-out infinite}
-.person:before{content:"";position:absolute;top:0;left:2px;width:12px;height:12px;border-radius:50%;background:#f4d2c1;box-shadow:0 17px 0 3px #bca9ff}
-.person:after{content:"";position:absolute;top:28px;left:2px;width:4px;height:19px;background:#bca9ff;box-shadow:8px 0 #bca9ff}
-@keyframes personbob{50%{transform:translateY(-2px)}}
-.caption{position:absolute;top:12px;left:14px;color:#9db5d9;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
-.glitch{color:var(--red);font-size:clamp(18px,4vw,27px);font-weight:850;letter-spacing:.02em;text-shadow:2px 0 #ff4965,-2px 0 #63dfff;animation:glitch 2.5s infinite}
-@keyframes glitch{0%,90%,100%{transform:translate(0)}92%{transform:translate(2px,-1px)}94%{transform:translate(-2px,1px)}96%{transform:translate(1px,0)}}
-.errorbox{text-align:center;border:1px solid #ff8d9e45;border-radius:15px;padding:22px;background:#ff8d9e08;margin-top:19px}
-.errorcode{font:11px ui-monospace,monospace;color:#ff9cac;margin-top:10px}
-.note{border-left:2px solid var(--cyan);padding:3px 0 3px 17px;margin-top:22px}
-.question{text-align:center}.question h2{max-width:600px;margin:0 auto 12px}
-.answers{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:23px}
-.answer{min-width:190px;border:1px solid var(--line);border-radius:14px;padding:16px;background:#ffffff07;color:var(--white);cursor:pointer;text-align:left;transition:.25s}
-.answer:hover{border-color:var(--cyan);transform:translateY(-3px)}.answer b{font-size:13px}.answer small{display:block;color:var(--muted);margin-top:7px;line-height:1.5}
-.reply{min-height:42px;color:var(--cyan);font-size:13px;line-height:1.7;margin-top:20px}
-footer{text-align:center;padding:45px 0 30px;color:#62718f;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
-@media(max-width:600px){nav{font-size:8px}.evidence{grid-template-columns:1fr}.hero{min-height:80vh}.ring{top:10%}.hero-content{margin-top:110px}.scene{height:195px}.answers{flex-direction:column}.answer{width:100%}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style></head>
-<body><canvas id="stars"></canvas><div class="scanlines"></div>
-<nav><div class="brand">PRASHASTHI // CASE FILE 001</div><div class="live"><i class="dot"></i> INVESTIGATION ACTIVE</div></nav>
-<main>
-<header class="hero"><div class="ring"></div><div class="hero-content">
-<div class="eyebrow">CLASSIFIED FRIENDSHIP INCIDENT</div>
-<h1>THE MISSED<br><span class="gradient">GOODBYE.</span></h1>
-<p class="lead">One bus. One attempted goodbye. One person who somehow managed not to notice. <br>Prashasthi, this case needs your attention.</p>
-<button class="btn" id="start">▶ &nbsp; Begin investigation</button><div class="micro">CASE ID: PG-001 &nbsp;·&nbsp; PRIORITY: FRIENDSHIP</div>
-</div></header>
-<section id="case"><div class="label">01 / INCIDENT OVERVIEW</div><div class="panel">
-<div class="topline"><span class="label">OFFICIAL CASE SUMMARY</span><span class="tag">● OPEN CASE</span></div>
-<h2>What exactly happened?</h2>
-<p>Today, Prashasthi was on the bus and was waiting for a chance to say goodbye. Unfortunately, the other party did not notice her looking over. The goodbye remained unsent.</p>
-<p>After careful investigation, the evidence suggests this was a genuine failure to notice — <strong style="color:#eaf7ff">not an intentional ignore.</strong></p>
-<div class="evidence">
-<div class="tile"><b>EVENT</b><span>A goodbye was waiting to happen.</span></div>
-<div class="tile"><b>DETECTION</b><span>Visual detection system failed.</span></div>
-<div class="tile"><b>INTENTION</b><span>No plan to ignore. Just didn't see you.</span></div>
-</div>
-<div class="progress"><i id="progress"></i></div>
-</div></section>
-<section><div class="label">02 / RECONSTRUCTING THE SCENE</div><div class="panel">
-<h2>Replay the moment.</h2><p>Simulation based on the available evidence. Accuracy: emotionally plausible.</p>
-<div class="scene"><div class="caption">SIMULATION // BUS STOP MEMORY</div><div class="skyline"></div><div class="road"></div><div class="bus"></div><div class="person"></div></div>
-<p style="font-size:11px;color:#8292b1">SIMULATION NOTE: One person was ready to say bye. The other person's attention was apparently on another dimension.</p>
-</div></section>
-<section><div class="label">03 / SYSTEM DIAGNOSTICS</div><div class="panel">
-<div class="topline"><span class="label">VISUAL RECOGNITION SYSTEM</span><span class="tag" style="color:var(--red);border-color:#ff8d9e55">FAULT DETECTED</span></div>
-<div class="errorbox"><div class="glitch">EYES FAILED TO DETECT PRASHASTHI.exe</div><div class="errorcode">ERROR 404 : GOODBYE NOT RECEIVED</div></div>
-<p>The system has been reviewed. No evidence of intentional ignoring was found. However, the operator accepts responsibility for missing the moment.</p>
-<div class="note"><p style="margin:0;color:#e5edff">Official clarification: I genuinely didn't see you. I wasn't ignoring you. I'm sorry I missed your goodbye.</p></div>
-</div></section>
-<section><div class="label">04 / FINAL TRANSMISSION</div><div class="panel">
-<h2>One thing I want you to know.</h2>
-<p>I'm sorry I didn't notice you today. I would've said bye if I'd seen you. I didn't mean to make you feel ignored, and I hope you know that. Your friendship matters to me.</p>
-<p>So… can I get that goodbye again? This time, I'll try to make sure the message gets delivered. 🥲</p>
-</div></section>
-<section><div class="panel question">
-<div class="label">05 / CASE RESOLUTION</div><h2>Can we retry that goodbye?</h2><p>No pressure, Prashasthi. Choose whichever feels right. The case can wait.</p>
-<div class="answers">
-<button class="answer" data-reply="GOODBYE RECEIVED. Friendship signal restored. ✨"><b>Okay, one more bye 👋</b><small>Let's pretend the first one was a network error.</small></button>
-<button class="answer" data-reply="Request received. Taking your time is completely okay. 💙"><b>I'm still a little annoyed 😌</b><small>Fair enough. The system accepts the complaint.</small></button>
-</div><div class="reply" id="reply" aria-live="polite"></div>
-</div></section>
-<footer>CASE PG-001 · FRIENDSHIP MATTERS · END OF REPORT</footer>
+:root{color-scheme:dark;--bg:#080d1b;--panel:#111b30;--line:#29415f;--cyan:#8be8ff;--blue:#8daeff;--violet:#c5a6ff;--muted:#9baec8;--white:#f2f6ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% -15%,#1b3150 0,transparent 52%),var(--bg);color:var(--white);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:20px;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#9bdfff 1px,transparent 1px);background-size:37px 37px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
+.shell{width:min(100%,650px);position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;margin:0 2px 14px;color:var(--muted);font-size:11px;letter-spacing:.19em;text-transform:uppercase}
+.brand{color:var(--cyan);font-weight:800}
+.progress{height:3px;background:#1c2a40;border-radius:10px;overflow:hidden;margin-bottom:15px}
+.progress span{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:10px;transition:width .45s ease}
+.card{min-height:510px;background:linear-gradient(145deg,rgba(21,34,57,.97),rgba(10,18,34,.98));border:1px solid var(--line);border-radius:25px;padding:clamp(22px,5vw,38px);box-shadow:0 25px 80px #0008;position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #8be8ff12;border-radius:50%;right:-120px;top:-130px;pointer-events:none}
+.step{display:none;animation:enter .42s cubic-bezier(.2,.8,.2,1) both}
+.step.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(13px) scale(.99);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+.kicker{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin:2px 0 13px}
+h1,h2{line-height:1.12;letter-spacing:-.035em;margin:0 0 16px}
+h1{font-size:clamp(36px,8vw,57px)}h2{font-size:clamp(29px,6vw,42px)}
+p{color:#bdcbe0;margin:0 0 17px}
+.muted{color:var(--muted);font-size:13px}
+.stamp{display:inline-flex;border:1px solid #8be8ff55;color:var(--cyan);border-radius:9px;padding:6px 10px;font-size:10px;letter-spacing:.15em;font-weight:800;margin:4px 0 24px}
+.actions{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:26px}
+button{font:inherit;cursor:pointer;border:0}
+.next,.choice{border-radius:13px;padding:13px 19px;font-weight:750;transition:transform .18s,filter .18s,background .18s}
+.next{background:linear-gradient(100deg,#8be8ff,#b6c4ff);color:#081321;min-width:135px;box-shadow:0 8px 25px #8be8ff22}
+.next:hover,.choice:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.back{background:transparent;color:var(--muted);padding:12px 4px}
+.back:disabled{visibility:hidden}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:22px}
+.choice{background:#182943;border:1px solid #38506d;color:var(--white);text-align:left;min-height:66px}
+.choice.selected{border-color:var(--cyan);background:#17384a;box-shadow:inset 0 0 0 1px #8be8ff55}
+.note{border-left:2px solid var(--cyan);padding:12px 15px;background:#8be8ff0b;border-radius:0 12px 12px 0;color:#d6e7f6;margin:20px 0}
+.scene{height:230px;border:1px solid #47607a;border-radius:18px;overflow:hidden;position:relative;margin:20px 0;background:linear-gradient(#142c47 0 65%,#17253a 65%);isolation:isolate}
+.scene:before{content:"INSIDE THE BUS";position:absolute;top:12px;left:14px;z-index:5;color:#a8c7e3;font-size:9px;letter-spacing:.2em;font-weight:800}
+.window{position:absolute;left:12%;right:12%;top:38px;height:115px;border:8px solid #647b91;border-bottom-width:12px;border-radius:17px 17px 8px 8px;background:linear-gradient(#8bb6d0 0 60%,#8aab92 60% 100%);overflow:hidden}
+.outside{position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 12%,#799e86 12% 17%,transparent 17% 39%,#91ad8c 39% 45%,transparent 45% 72%,#759a83 72% 78%,transparent 78%);animation:pass 5s ease-in-out infinite alternate}
+@keyframes pass{from{transform:translateX(-5px)}to{transform:translateX(8px)}}
+.sun{position:absolute;width:27px;height:27px;border-radius:50%;background:#ffe7a0;right:18%;top:13px;box-shadow:0 0 28px #ffe7a088}
+.seat{position:absolute;bottom:-10px;width:34%;height:79px;background:linear-gradient(90deg,#263f5c,#3d5b78);border-radius:18px 18px 4px 4px}
+.seat.left{left:-3%}.seat.right{right:-3%}
+.passenger{position:absolute;z-index:3;left:43%;bottom:38px;width:43px;height:78px;animation:look 3.6s ease-in-out infinite}
+.head{width:26px;height:28px;background:#d9a987;border-radius:50%;margin:auto;position:relative}
+.hair{position:absolute;left:-2px;top:-4px;width:29px;height:13px;background:#302b35;border-radius:15px 15px 5px 5px}
+.bodyshape{height:46px;width:43px;margin-top:3px;background:#8daeff;border-radius:14px 14px 4px 4px}
+@keyframes look{0%,100%{transform:translateX(0) rotate(0)}45%{transform:translateX(-8px) rotate(-5deg)}65%{transform:translateX(-8px) rotate(-5deg)}}
+.rail{position:absolute;top:0;left:8%;right:8%;height:9px;background:#a7b6c6;border-radius:0 0 8px 8px;z-index:4}
+.scene-label{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#c5d8e8;font-size:10px;letter-spacing:.12em;z-index:5}
+.bigicon{font-size:52px;line-height:1;margin:14px 0 22px;filter:drop-shadow(0 0 20px #8be8ff55)}
+.final{font-size:clamp(20px,4vw,26px);color:#eaf6ff;font-weight:650;line-height:1.4}
+.footer{text-align:center;color:#647b98;font-size:10px;letter-spacing:.14em;margin-top:13px}
+@media(max-width:480px){body{padding:12px}.card{min-height:540px;border-radius:20px}.choices{grid-template-columns:1fr}.scene{height:215px}.actions{margin-top:22px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+ <div class="top"><span class="brand">BUVINDU CASE FILE</span><span id="counter">FILE 01 / 05</span></div>
+ <div class="progress"><span id="bar"></span></div>
+ <section class="card" aria-live="polite">
+  <article class="step active">
+   <div class="kicker">A tiny case investigation</div>
+   <div class="stamp">CASE FILE 001 · NOT A BIG DEAL</div>
+   <h1>The Missed<br>Goodbye.</h1>
+   <p>A small incident needs a small explanation. No dramatic courtroom. Just a few quick screens.</p>
+   <div class="note">Case status: <strong>One goodbye was accidentally missed.</strong></div>
+   <p class="muted">Tap below to open the file.</p>
+   <div class="actions"><button class="back" disabled>Back</button><button class="next" data-next>Open case ↗</button></div>
+  </article>
+  <article class="step">
+   <div class="kicker">01 / Scene reconstruction</div>
+   <h2>What happened?</h2>
+   <p>You were inside the bus, looking out through the window. I was waiting outside — but I didn't notice you looking over.</p>
+   <div class="scene" role="img" aria-label="A view from inside a bus, with a passenger looking out through the window">
+    <div class="window"><div class="outside"></div><div class="sun"></div></div>
+    <div class="rail"></div><div class="passenger"><div class="head"><div class="hair"></div></div><div class="bodyshape"></div></div>
+    <div class="seat left"></div><div class="seat right"></div><div class="scene-label">A VIEW FROM INSIDE THE BUS</div>
+   </div>
+   <p class="muted">Reconstruction complete. The view was there — my attention wasn't.</p>
+   <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>Next →</button></div>
+  </article>
+  <article class="step">
+   <div class="kicker">02 / One quick question</div>
+   <h2>Did it feel like I ignored you?</h2>
+   <p>From your side, it probably looked like I saw you and didn't bother to say bye.</p>
+   <div class="choices">
+    <button class="choice" data-choice="A little, yes">A little, yes</button>
+    <button class="choice" data-choice="Not really">Not really</button>
+   </div>
+   <div class="note" id="answerNote">Choose whichever feels true. No wrong answer.</div>
+   <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>Continue →</button></div>
+  </article>
+  <article class="step">
+   <div class="kicker">03 / Actual explanation</div>
+   <h2>Here's the truth.</h2>
+   <div class="bigicon">👀</div>
+   <p class="final">I genuinely didn't see you. I wasn't ignoring you or trying to avoid saying goodbye.</p>
+   <div class="note">My eyes missed the moment. That's all. Sorry you felt ignored.</div>
+   <p class="muted">No excuses — just what actually happened.</p>
+   <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>Final page →</button></div>
+  </article>
+  <article class="step">
+   <div class="kicker">04 / Case conclusion</div>
+   <h2>Can we call it even?</h2>
+   <p class="final">Next time, I'll make sure you get your goodbye. Deal? 🙂</p>
+   <div class="choices">
+    <button class="choice" data-finish="Deal. One more bye 👋">Deal. One more bye 👋</button>
+    <button class="choice" data-finish="I'm still a little annoyed 😌">I'm still a little annoyed 😌</button>
+   </div>
+   <div class="note" id="finishNote">Your verdict is completely yours.</div>
+   <div class="actions"><button class="back" data-back>← Back</button><button class="next" id="restart">Read again ↻</button></div>
+  </article>
+ </section>
+ <div class="footer">END OF FILE · NO DRAMA, JUST A MISSED BYE</div>
 </main>
 <script>
-const c=document.getElementById('stars'),x=c.getContext('2d');let W,H,D,stars=[];
-function size(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(D,0,0,D,0,0);stars=Array.from({length:Math.min(110,Math.floor(W/8))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.25,v:Math.random()*.25+.04,a:Math.random()*.55+.12}))}
-function frame(){x.clearRect(0,0,W,H);for(const s of stars){s.y-=s.v;if(s.y<0){s.y=H;s.x=Math.random()*W}x.beginPath();x.arc(s.x,s.y,s.r,0,Math.PI*2);x.fillStyle=`rgba(165,218,255,${s.a})`;x.fill()}requestAnimationFrame(frame)}
-addEventListener('resize',size);size();frame();
-document.getElementById('start').onclick=()=>document.getElementById('case').scrollIntoView({behavior:'smooth'});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');if(e.target.id==='case')document.getElementById('progress').style.width='100%';io.unobserve(e.target)}}),{threshold:.13});document.querySelectorAll('section').forEach(s=>io.observe(s));
-document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{document.getElementById('reply').textContent=b.dataset.reply;document.querySelectorAll('.answer').forEach(a=>a.style.borderColor='');b.style.borderColor='var(--cyan)'});
-</script></body></html>
+(()=> {
+ const steps=[...document.querySelectorAll('.step')],bar=document.getElementById('bar'),counter=document.getElementById('counter');
+ let current=0;
+ function show(index){
+  current=Math.max(0,Math.min(steps.length-1,index));
+  steps.forEach((s,i)=>{s.classList.toggle('active',i===current);s.setAttribute('aria-hidden',i===current?'false':'true')});
+  bar.style.width=((current+1)/steps.length*100)+'%';
+  counter.textContent='FILE '+String(current+1).padStart(2,'0')+' / 05';
+ }
+ document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(current+1)));
+ document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(current-1)));
+ document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-choice]').forEach(x=>x.classList.remove('selected'));
+  b.classList.add('selected');
+  document.getElementById('answerNote').textContent='Noted: “'+b.dataset.choice+'.” Thanks for being honest.';
+ }));
+ document.querySelectorAll('[data-finish]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-finish]').forEach(x=>x.classList.remove('selected'));
+  b.classList.add('selected');
+  document.getElementById('finishNote').textContent=b.dataset.finish+' — verdict received. 💙';
+ }));
+ document.getElementById('restart').addEventListener('click',()=>{
+  document.querySelectorAll('.selected').forEach(x=>x.classList.remove('selected'));
+  document.getElementById('answerNote').textContent='Choose whichever feels true. No wrong answer.';
+  document.getElementById('finishNote').textContent='Your verdict is completely yours.';
+  show(0);
+ });
+ show(0);
+})();
+</script>
+</body>
+</html>
