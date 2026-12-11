@@ -10,7 +10,7 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% -15%,#1b3150 0,transparent 52%),var(--bg);color:var(--white);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:20px;overflow:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#9bdfff 1px,transparent 1px);background-size:37px 37px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
-.shell{width:min(100%,650px);position:relative}
+.shell{width:min(100%,650px);position:relative;z-index:1}
 .top{display:flex;justify-content:space-between;align-items:center;margin:0 2px 14px;color:var(--muted);font-size:11px;letter-spacing:.19em;text-transform:uppercase}
 .brand{color:var(--cyan);font-weight:800}
 .progress{height:3px;background:#1c2a40;border-radius:10px;overflow:hidden;margin-bottom:15px}
@@ -60,7 +60,7 @@ button{font:inherit;cursor:pointer;border:0}
 
 /* cinematic animated home + ambient background */
 body{background:#070b19}
-.ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% 0%,#1c3158 0,transparent 48%),linear-gradient(145deg,#070b19,#0a1024 55%,#100d25)}
+.ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 0%,#1c3158 0,transparent 48%),linear-gradient(145deg,#070b19,#0a1024 55%,#100d25)}
 .aurora{position:absolute;width:75vw;height:55vw;min-width:420px;min-height:320px;filter:blur(75px);opacity:.22;border-radius:50%;animation:auroraDrift 16s ease-in-out infinite alternate}
 .a1{background:#267ea9;top:-25%;left:-18%}.a2{background:#7144b5;right:-25%;bottom:-25%;animation-delay:-7s}
 .orb{position:absolute;border-radius:50%;border:1px solid #9beaff35;box-shadow:0 0 45px #7ddfff12,inset 0 0 35px #7ddfff0b;animation:floatOrb 10s ease-in-out infinite}
