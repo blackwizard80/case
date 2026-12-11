@@ -299,6 +299,36 @@ body{background:radial-gradient(ellipse at 12% 5%,#16405b66,transparent 38%),rad
 .footer:before,.footer:after{background:#f2a5d055}
 @media(max-width:600px){.scene{border-color:#d68ab966}}
 
+
+/* Full-screen, no-navigation closing scene */
+.ending-screen{position:fixed;inset:0;z-index:100;display:none;place-items:center;overflow:hidden;padding:28px 22px;background:radial-gradient(ellipse at 18% 18%,#17445b88,transparent 42%),radial-gradient(ellipse at 83% 78%,#713b665c,transparent 42%),linear-gradient(145deg,#080f20,#11172b 55%,#090d1b);color:#f4f7ff;isolation:isolate}
+.ending-screen:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background-image:linear-gradient(#a6dfff20 1px,transparent 1px),linear-gradient(90deg,#a6dfff20 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
+.ending-screen.show{display:grid;animation:endingAppear .9s ease both}
+@keyframes endingAppear{from{opacity:0}to{opacity:1}}
+.ending-content{position:relative;z-index:2;width:min(100%,520px);text-align:center;animation:endingRise .9s .12s cubic-bezier(.2,.75,.25,1) both}
+@keyframes endingRise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.ending-mark{width:62px;height:62px;margin:0 auto 28px;display:grid;place-items:center;border:1px solid #f2a5d088;border-radius:18px;background:linear-gradient(145deg,#82e6f51b,#f2a5d01c);box-shadow:0 0 34px #f2a5d01a,inset 0 0 20px #82e6f511;color:#ffe5f3;font-size:25px;font-weight:900}
+.ending-kicker{color:#b9d8e8;font-size:9px;font-weight:850;letter-spacing:.25em}
+.ending-content h1{margin:24px 0 14px;font-size:clamp(48px,11vw,82px);line-height:.98;letter-spacing:-.07em}
+.ending-content h1 span{color:#f2a5d0;text-shadow:0 0 32px #f2a5d02b}
+.ending-content p{margin:0 auto;color:#c4d2e4;font-size:15px}
+.ending-line{display:flex;align-items:center;justify-content:center;gap:13px;margin:34px auto 0;color:#f2b6d7;font-size:8px;font-weight:900;letter-spacing:.28em}
+.ending-line i{width:44px;height:1px;background:linear-gradient(90deg,transparent,#82e6f5,#f2a5d0)}
+.ending-line i:last-child{transform:rotate(180deg)}
+.ending-glow{position:absolute;width:min(70vw,390px);aspect-ratio:1;border-radius:50%;pointer-events:none;filter:none;opacity:.16}
+.ending-glow-one{top:-28%;left:-20%;background:radial-gradient(circle,#82e6f5 0,transparent 68%);animation:glowDrift 12s ease-in-out infinite alternate}
+.ending-glow-two{right:-20%;bottom:-32%;background:radial-gradient(circle,#f2a5d0 0,transparent 68%);animation:glowDrift 15s ease-in-out infinite alternate-reverse}
+@keyframes glowDrift{to{transform:translate(18px,-12px) scale(1.08);opacity:.24}}
+.ending-orbit{position:absolute;width:min(78vw,540px);aspect-ratio:1;border:1px solid #a7d9e51c;border-radius:50%;pointer-events:none}
+.orbit-one{animation:orbitPulse 8s ease-in-out infinite}
+.orbit-two{width:min(105vw,730px);border-color:#f2a5d016;animation:orbitPulse 10s ease-in-out infinite reverse}
+@keyframes orbitPulse{0%,100%{transform:scale(.96);opacity:.45}50%{transform:scale(1.03);opacity:1}}
+.ending-foot{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:15px;right:15px;text-align:center;color:#8298b3;font-size:8px;font-weight:800;letter-spacing:.16em}
+body.ended{padding:0;overflow:hidden}
+body.ended:before,body.ended .shell{display:none}
+@media(max-width:600px){.ending-mark{width:56px;height:56px;margin-bottom:24px}.ending-content h1{font-size:clamp(48px,13vw,68px)}.ending-content p{font-size:14px}.ending-foot{font-size:7px;letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){.ending-screen.show,.ending-content,.ending-glow,.ending-orbit{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -320,6 +350,20 @@ body{background:radial-gradient(ellipse at 12% 5%,#16405b66,transparent 38%),rad
  <div class="cinema-flare"></div>
  <button class="cinema-skip" id="skipCinema">SKIP INTRO <span>↗</span></button>
 </div>
+
+<div class="ending-screen" id="endingScreen" aria-hidden="true">
+ <div class="ending-glow ending-glow-one"></div><div class="ending-glow ending-glow-two"></div>
+ <div class="ending-orbit orbit-one"></div><div class="ending-orbit orbit-two"></div>
+ <div class="ending-content">
+  <div class="ending-mark">B</div>
+  <div class="ending-kicker">CASE FILE · 001 · CLOSED</div>
+  <h1>That's all.<br><span>I'm sorry.</span></h1>
+  <p>Thanks for hearing me out.</p>
+  <div class="ending-line"><i></i><span>THE END</span><i></i></div>
+ </div>
+ <div class="ending-foot">A MISSED GOODBYE · A PROPER ONE NEXT TIME</div>
+</div>
+
 <main class="shell">
  <div class="top"><span class="brand">BUVINDU CASE FILE</span><span id="counter">WELCOME · 00 / 06</span></div>
  <div class="progress"><span id="bar"></span></div>
@@ -388,15 +432,14 @@ body{background:radial-gradient(ellipse at 12% 5%,#16405b66,transparent 38%),rad
   </article>
   <article class="step final-step">
    <div class="kicker"><span class="kicker-emoji" aria-hidden="true">✅</span> 05 / Before you go</div>
-   <div class="bigicon final-bloom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="10"/></svg></div>
    <h2>One last thing.</h2>
-   <p class="final type-line">I'm sorry I missed your goodbye. I hope this clears things up. You deserved a proper bye, and I'll make sure you get one next time.</p>
+   <p class="final type-line">I'm sorry I missed your goodbye. I'll make sure to say it properly next time.</p>
    <div class="choices">
     <button class="choice" data-finish="It's okay">It's okay ✔</button>
     <button class="choice" data-finish="I'm still annoyed">I'm still a little annoyed</button>
    </div>
-   <div class="note" id="finishNote">You don't have to choose an answer. I just wanted to say sorry properly.</div>
-   <div class="actions"><button class="back" data-back>← Back</button><button class="next" id="restart">Review the case ↻</button></div>
+   <div class="note" id="finishNote">You don't have to choose an answer. I just wanted to say sorry.</div>
+   <div class="actions"><span class="muted"> </span><button class="next" id="finishCase">Finish <span aria-hidden="true">↗</span></button></div>
   </article>
  </section>
  <div class="footer">THAT'S THE MESSAGE · THANKS FOR READING</div>
@@ -477,11 +520,12 @@ body{background:radial-gradient(ellipse at 12% 5%,#16405b66,transparent 38%),rad
   b.classList.add('selected');
   document.getElementById('finishNote').textContent=b.dataset.finish+' — got it. Thanks for being honest.';
  }));
- document.getElementById('restart').addEventListener('click',()=>{
-  document.querySelectorAll('.selected').forEach(x=>x.classList.remove('selected'));
-  document.getElementById('answerNote').textContent='Choose whichever feels true. No wrong answer.';
-  document.getElementById('finishNote').textContent='Your verdict is completely yours.';
-  show(0);
+ document.getElementById('finishCase').addEventListener('click',()=>{
+  document.body.classList.add('ended');
+  const ending=document.getElementById('endingScreen');
+  ending.classList.add('show');
+  ending.setAttribute('aria-hidden','false');
+  document.title='The End — Case File 001';
  });
 
  show(0);
