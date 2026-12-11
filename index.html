@@ -169,6 +169,19 @@ body{background:#070b19}
    <div class="note gift-note" id="giftNote">A mystery item is waiting. Press unlock to reveal it.</div>
    <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>Continue →</button></div>
   </article>
+  <article class="step game-step">
+   <div class="kicker">BONUS GAME · QUICK REFLEX TEST</div>
+   <h2>Catch the missing BYE!</h2>
+   <p>Tap the moving BYE target as many times as you can before the timer runs out.</p>
+   <div class="game-panel">
+    <div class="game-stats"><span>SCORE: <b id="gameScore">0</b></span><span>TIME: <b id="gameTime">15</b>s</span></div>
+    <div class="game-arena" id="gameArena"><button class="bye-target" id="byeTarget" type="button">BYE!</button></div>
+    <p class="game-hint">Tap the target quickly. It moves after every hit!</p>
+    <button class="next game-start" id="gameStart" type="button">START GAME ▶</button>
+    <div class="game-result" id="gameResult" aria-live="polite">Ready when you are.</div>
+   </div>
+   <div class="actions"><button class="back" data-back>← Back</button><button class="next game-continue" id="gameContinue" type="button" disabled>Continue →</button></div>
+  </article>
   <article class="step">
    <div class="kicker">01 / Scene reconstruction</div>
    <h2>What happened?</h2>
