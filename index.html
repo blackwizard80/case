@@ -132,10 +132,61 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
  .step.active{animation:none}
 }
 .card{isolation:isolate;outline:1px solid #ffffff05;outline-offset:-7px}.card:before{z-index:-1}.card .step:after{content:"";position:absolute;right:0;top:0;width:34px;height:34px;border-top:1px solid #82e6f544;border-right:1px solid #82e6f544;border-radius:0 8px 0 0;pointer-events:none}.progress span{position:relative;box-shadow:0 0 9px #82e6f555}.progress span:after{content:"";position:absolute;right:0;top:0;width:18px;height:100%;background:#e9fcff;opacity:.7}.kicker{display:flex;align-items:center;gap:9px}.kicker:before{content:"";width:17px;height:1px;background:var(--cyan)}.stamp{position:relative;overflow:hidden}.stamp:after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:28%;background:linear-gradient(90deg,transparent,#ffffff20,transparent);transform:skewX(-18deg);animation:stampSweep 8s ease-in-out infinite}@keyframes stampSweep{0%,65%,100%{left:-45%}82%{left:125%}}h1,h2{text-shadow:0 3px 24px #82e6f511}p{text-wrap:pretty}.note:before{content:"NOTE";display:block;margin-bottom:4px;color:#82e6f5a8;font-size:8px;font-weight:900;letter-spacing:.18em}.fun-card{position:relative;overflow:hidden}.fun-card:after{content:"";position:absolute;right:-24px;bottom:-37px;width:90px;height:90px;border:1px solid #82e6f51c;border-radius:50%;pointer-events:none}.fun-emoji{box-shadow:inset 0 0 14px #82e6f512}.next{box-shadow:0 5px 18px #82e6f51a}.next:focus-visible,.choice:focus-visible,.back:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.choice{position:relative}.choice.selected:after{content:"SELECTED";position:absolute;right:10px;top:5px;color:#a9f1fb;font-size:7px;font-weight:900;letter-spacing:.1em}.home-line{position:relative;overflow:hidden}.home-line:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#c9f8ff99,transparent);transform:translateX(-100%);animation:lineSweep 6s ease-in-out infinite}@keyframes lineSweep{0%,60%,100%{transform:translateX(-100%)}85%{transform:translateX(100%)}}.scene{box-shadow:inset 0 0 30px #07142655}.scene:after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(115deg,#ffffff0b,transparent 28% 72%,#82e6f50a)}.window{box-shadow:0 7px 18px #06101e66}.head{box-shadow:inset -4px -3px 0 #8c665a22}.bodyshape{box-shadow:inset 0 7px 0 #ffffff12}.scene-label{padding:5px 8px;background:#08142699}.bigicon{position:relative;overflow:hidden;box-shadow:inset 0 0 18px #82e6f512,0 8px 22px #0002}.bigicon:after{content:"";position:absolute;inset:6px;border:1px dashed #82e6f52a;border-radius:11px}.footer{display:flex;align-items:center;justify-content:center;gap:10px}.footer:before,.footer:after{content:"";width:22px;height:1px;background:#82e6f544}.brand:before{box-shadow:0 0 12px #82e6f51c}@media(max-width:600px){.card{box-shadow:0 13px 32px #0005}.stamp:after{animation-duration:11s}.next{box-shadow:0 3px 12px #82e6f514}}@media(prefers-reduced-motion:reduce){.stamp:after,.home-line:after{animation:none}}
+
+.cinema{position:fixed;inset:0;z-index:50;overflow:hidden;background:#07101f;color:#f2f7ff;display:grid;place-items:center;isolation:isolate}
+.cinema.finished{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .65s ease,visibility .65s}
+.cinema-sky{position:absolute;inset:0 0 34%;background:linear-gradient(180deg,#081426 0%,#18344d 62%,#38546b 100%)}
+.cinema-moon{position:absolute;top:13%;right:17%;width:clamp(38px,7vw,76px);aspect-ratio:1;border-radius:50%;background:#d5e9ed;box-shadow:0 0 0 10px #d5e9ed0b,0 0 0 24px #d5e9ed08}
+.cinema-cloud{position:absolute;width:180px;height:30px;border-radius:50%;background:#9db7c51c}
+.cloud-a{top:30%;left:-190px;animation:cloudDrift 18s linear infinite}
+.cloud-b{top:49%;right:-190px;transform:scale(.7);animation:cloudDrift 24s linear infinite reverse}
+@keyframes cloudDrift{to{translate:calc(100vw + 400px) 0}}
+.cinema-city{position:absolute;bottom:33%;left:0;right:0;height:24%;display:flex;align-items:end;justify-content:space-around;gap:4px;opacity:.8}
+.cinema-city i{display:block;width:12%;height:55%;background:linear-gradient(90deg,#14253a,#203951);position:relative}
+.cinema-city i:nth-child(2n){height:85%;width:9%}.cinema-city i:nth-child(3n){height:68%;width:15%}
+.cinema-city i:after{content:"";position:absolute;inset:13% 15%;background:repeating-linear-gradient(0deg,transparent 0 13px,#b5d8df24 14px 16px),repeating-linear-gradient(90deg,transparent 0 15px,#b5d8df20 16px 18px)}
+.cinema-road{position:absolute;bottom:0;left:0;right:0;height:34%;background:linear-gradient(#172638,#080e19 80%)}
+.road-line{position:absolute;top:45%;left:0;right:0;height:2px;background:repeating-linear-gradient(90deg,#b4c6d044 0 48px,transparent 48px 100px);animation:roadMove .7s linear infinite}
+@keyframes roadMove{to{background-position:-100px 0}}
+.cinema-bus{position:absolute;z-index:4;bottom:19%;left:-75%;width:min(68vw,620px);height:clamp(110px,24vw,205px);border:3px solid #a7bdc9;border-radius:18px 34px 9px 9px;background:linear-gradient(160deg,#d7e5e8 0 8%,#42677e 9% 78%,#1c3046 79%);box-shadow:0 22px 28px #0008;animation:busArrival 4.2s cubic-bezier(.2,.7,.2,1) .35s forwards}
+@keyframes busArrival{0%{left:-75%;transform:scale(.82)}72%{left:18%;transform:scale(1.03)}86%{left:17%;transform:scale(1)}100%{left:17%;transform:scale(1)}}
+.bus-destination{position:absolute;top:7%;left:5%;color:#112438;font-size:clamp(6px,1vw,9px);font-weight:900;letter-spacing:.15em}
+.bus-windows{position:absolute;top:20%;left:4%;right:18%;height:45%;display:flex;gap:5px}
+.bus-windows i{position:relative;flex:1;border:3px solid #9eb5c2;border-radius:5px;background:linear-gradient(145deg,#18374f,#6d91a0)}
+.bus-windows i:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff33,transparent 42%)}
+.bus-windows b{position:absolute;bottom:0;left:35%;width:25%;height:55%;border-radius:9px 9px 0 0;background:#b9a5a0}
+.bus-windows b:after{content:"";position:absolute;top:-9px;left:-3px;width:calc(100% + 6px);height:12px;border-radius:50%;background:#293344}
+.bus-front{position:absolute;right:2%;top:16%;width:15%;height:51%;border:3px solid #9eb5c2;border-radius:7px 17px 4px 4px;background:linear-gradient(145deg,#24465d,#8ca8b0)}
+.bus-front span{position:absolute;right:10%;bottom:7%;width:20%;height:17%;background:#e9f3ca;border-radius:3px}
+.bus-lights{position:absolute;right:-5px;bottom:16%;width:10px;height:15px;border-radius:3px;background:#fff0b4;box-shadow:0 0 24px 9px #fff0b455}
+.bus-wheel{position:absolute;bottom:-15px;width:clamp(27px,5vw,48px);aspect-ratio:1;border:6px solid #7c8e9b;border-radius:50%;background:#101a27;box-shadow:inset 0 0 0 4px #34485b}
+.wheel-one{left:17%}.wheel-two{right:19%}
+.cinema-caption{position:absolute;z-index:6;top:13%;left:8%;right:8%;text-align:center;opacity:0;transform:translateY(16px);animation:captionReveal 1s ease 2.1s forwards}
+@keyframes captionReveal{to{opacity:1;transform:translateY(0)}}
+.caption-small,.caption-bottom{display:block;color:#a9c4d5;font-size:clamp(8px,1.5vw,11px);font-weight:800;letter-spacing:.24em}
+.cinema-caption strong{display:block;margin:13px 0;color:#f4f8ff;font-size:clamp(35px,8vw,82px);line-height:.88;letter-spacing:-.07em;text-shadow:0 8px 35px #0008}
+.cinema-caption em{color:#8ce6f1;font-style:normal}
+.caption-bottom{font-size:8px;letter-spacing:.2em}
+.cinema-flare{position:absolute;z-index:5;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#d5f7ff12 49%,transparent 63%);transform:translateX(-120%);animation:cinemaSweep 1.5s ease 3.8s forwards}
+@keyframes cinemaSweep{to{transform:translateX(120%)}}
+.cinema-skip{position:absolute;z-index:8;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));padding:11px 14px;border:1px solid #b7d9e455;border-radius:8px;background:#071526b8;color:#e6f7ff;font-size:9px;font-weight:850;letter-spacing:.13em}
+.cinema-skip span{margin-left:12px;color:#8ce6f1}
+@media(max-width:600px){.cinema-bus{width:88vw;height:27vw;bottom:22%}@keyframes busArrival{0%{left:-100%;transform:scale(.78)}72%{left:7%;transform:scale(1)}86%,100%{left:6%;transform:scale(1)}}.cinema-caption{top:17%}.cinema-city{height:19%}.cinema-road{height:31%}}
+@media(prefers-reduced-motion:reduce){.cinema{display:none}.cinema *{animation:none!important}}
+
 </style>
 </head>
 <body>
 
+<div class="cinema" id="cinemaIntro" aria-label="Animated opening scene">
+ <div class="cinema-sky"><div class="cinema-moon"></div><div class="cinema-cloud cloud-a"></div><div class="cinema-cloud cloud-b"></div></div>
+ <div class="cinema-city"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="cinema-road"><div class="road-line"></div></div>
+ <div class="cinema-caption"><span class="caption-small">A SMALL MOMENT CAN MEAN A LOT</span><strong>THE MISSED<br><em>GOODBYE.</em></strong><span class="caption-bottom">A SHORT STORY · CASE FILE 001</span></div>
+ <div class="cinema-bus" aria-hidden="true"><div class="bus-destination">CITY ROUTE</div><div class="bus-windows"><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="bus-front"><span></span></div><div class="bus-lights"></div><div class="bus-wheel wheel-one"></div><div class="bus-wheel wheel-two"></div></div>
+ <div class="cinema-flare"></div>
+ <button class="cinema-skip" id="skipCinema">SKIP INTRO <span>↗</span></button>
+</div>
 <main class="shell">
  <div class="top"><span class="brand">BUVINDU CASE FILE</span><span id="counter">WELCOME · 00 / 06</span></div>
  <div class="progress"><span id="bar"></span></div>
@@ -222,6 +273,11 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch
  const steps=[...document.querySelectorAll('.step')],bar=document.getElementById('bar'),counter=document.getElementById('counter');
  let current=0, typingRun=0;
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ const intro=document.getElementById('cinemaIntro'), skip=document.getElementById('skipCinema');
+ const closeIntro=()=>{if(intro)intro.classList.add('finished');};
+ if(intro && !reduceMotion){skip.addEventListener('click',closeIntro);window.setTimeout(closeIntro,6900);}
+
  function typePage(page){
   const run=++typingRun, target=page.querySelector('.type-line');
   if(!target)return;
