@@ -96,6 +96,32 @@ body{background:#070b19}
 @media(max-width:480px){.home-glow{width:125px;height:125px;right:2%;top:12%;opacity:.55}.home-glow .orbit-core{width:50px;height:50px;border-radius:17px;font-size:25px}.home-title{font-size:clamp(42px,12vw,58px);margin-top:25px}.home{min-height:540px}.home-actions{align-items:flex-start;flex-direction:column}.start-button{width:100%}.home-bottom{font-size:8px;letter-spacing:.1em}}
 @media(prefers-reduced-motion:reduce){.ambient *,.home *{animation:none!important}}
 
+
+/* playful, cheerful details */
+.fun-card{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid #f4c4ff44;border-radius:17px;background:linear-gradient(110deg,#9c78ff18,#ff9bc218);margin:24px 0}
+.fun-emoji{font-size:36px;filter:drop-shadow(0 0 12px #d9a6ff55)}
+.fun-card strong{display:block;color:#f3eaff;font-size:12px;letter-spacing:.1em}
+.fun-card small{display:block;color:#aebed6;font-size:11px;margin-top:4px}
+.sparkle{margin-left:auto;color:#ffdb8a;font-size:24px;animation:twinkle 1.8s infinite}
+@keyframes twinkle{50%{opacity:.3;transform:rotate(35deg) scale(.7)}}
+.gift-wrap{height:155px;display:grid;place-items:center}
+.gift-box{width:110px;height:95px;border-radius:15px;background:linear-gradient(145deg,#ff9bc2,#a98cff);display:grid;place-items:center;font-size:50px;box-shadow:0 15px 40px #f18acb35;position:relative;animation:giftFloat 2.5s ease-in-out infinite}
+.gift-box:before{content:"";position:absolute;left:44%;top:0;bottom:0;width:13px;background:#fff4c7;border-radius:4px}
+.gift-box:after{content:"";position:absolute;left:0;right:0;top:20px;height:12px;background:#fff4c7}
+.gift-box span{position:relative;z-index:2;filter:drop-shadow(0 3px 4px #7c3e6b55)}
+@keyframes giftFloat{50%{transform:translateY(-9px) rotate(2deg)}}
+.reveal-button{display:block;width:100%;background:linear-gradient(100deg,#ffb5d1,#d2b5ff);color:#27152e;letter-spacing:.04em}
+.gift-note{text-align:center;border:1px solid #ffb5d133;border-left:0;border-radius:13px;background:#ffb5d10c;min-height:50px}
+.gift-note.revealed{color:#ffe5f0;font-size:17px;background:#ffb5d119;animation:enter .5s both}
+.confetti-piece{position:fixed;z-index:10;pointer-events:none;font-size:20px;animation:confettiFly 1.8s ease-out forwards}
+@keyframes confettiFly{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(var(--rot))}}
+.passenger-two{left:66%;transform:scale(.88);transform-origin:bottom center;animation:lookTwo 4s ease-in-out infinite}
+.passenger-two .bodyshape{background:#e7a6c8}
+@keyframes lookTwo{0%,100%{transform:scale(.88) translateX(0)}50%{transform:scale(.88) translateX(-7px)}}
+.final-bloom{animation:bloom 2.2s ease-in-out infinite}
+@keyframes bloom{50%{transform:translateY(-7px) rotate(-6deg) scale(1.08)}}
+@media(max-width:480px){.fun-card{padding:13px}.gift-wrap{height:130px}}
+
 </style>
 </head>
 <body>
@@ -117,19 +143,30 @@ body{background:#070b19}
    <div class="kicker">A tiny case investigation</div>
    <div class="stamp">CASE FILE 001 · NOT A BIG DEAL</div>
    <h1>The Missed<br>Goodbye.</h1>
-   <p>A small incident needs a small explanation. No dramatic courtroom. Just a few quick screens.</p>
-   <div class="note">Case status: <strong>One goodbye was accidentally missed.</strong></div>
-   <p class="muted">Tap below to open the file.</p>
-   <div class="actions"><button class="back" disabled>Back</button><button class="next" data-next>Open case ↗</button></div>
+   <p>Okay, this is a very serious investigation… into one tiny missed goodbye. 😅</p>
+   <div class="fun-card"><span class="fun-emoji">🕵️‍♂️</span><div><strong>MISSION: MAKE YOU SMILE</strong><small>Difficulty: ridiculously easy · Drama level: 0%</small></div><span class="sparkle">✦</span></div>
+   <p class="muted">Before the evidence, there's a tiny surprise waiting for you.</p>
+   <div class="actions"><button class="back" data-back>← Home</button><button class="next" data-next>I'm curious ✨</button></div>
+  </article>
+  <article class="step surprise-step">
+   <div class="kicker">Bonus level · just for you</div>
+   <h2>A tiny happiness break. 🌷</h2>
+   <p>No questions. No serious stuff. Just press the button and collect a little happy moment.</p>
+   <div class="gift-wrap"><div class="gift-box" id="giftBox"><span>🎁</span></div></div>
+   <button class="next reveal-button" id="revealGift">OPEN YOUR LITTLE SURPRISE ✨</button>
+   <div class="note gift-note" id="giftNote">Psst… there's something nice inside.</div>
+   <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>Continue →</button></div>
   </article>
   <article class="step">
    <div class="kicker">01 / Scene reconstruction</div>
    <h2>What happened?</h2>
-   <p>We were both on the bus. You looked over to say goodbye, but I didn't notice you at that moment.</p>
+   <p>Rewind the moment: we were both on the same bus. You looked over to say goodbye, and somehow I missed that little moment. 🚌
    <div class="scene" role="img" aria-label="Two people inside the same bus, with one looking toward the other">
     <div class="window"><div class="outside"></div><div class="sun"></div></div>
-    <div class="rail"></div><div class="passenger"><div class="head"><div class="hair"></div></div><div class="bodyshape"></div></div>
-    <div class="seat left"></div><div class="seat right"></div><div class="scene-label">BOTH ON THE SAME BUS</div>
+    <div class="rail"></div>
+    <div class="passenger passenger-one"><div class="head"><div class="hair"></div></div><div class="bodyshape"></div></div>
+    <div class="passenger passenger-two"><div class="head"><div class="hair"></div></div><div class="bodyshape"></div></div>
+    <div class="seat left"></div><div class="seat right"></div><div class="scene-label">TWO PEOPLE · ONE BUS · ONE MISSED BYE</div>
    </div>
    <p class="muted">Reconstruction complete. We were on the same bus — I simply missed that moment.</p>
    <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>Next →</button></div>
@@ -147,23 +184,33 @@ body{background:#070b19}
   </article>
   <article class="step">
    <div class="kicker">03 / Actual explanation</div>
-   <h2>Here's the truth.</h2>
-   <div class="bigicon">👀</div>
-   <p class="final">I genuinely didn't see you. I wasn't ignoring you or trying to avoid saying goodbye.</p>
-   <div class="note">My eyes missed the moment. That's all. Sorry you felt ignored.</div>
-   <p class="muted">No excuses — just what actually happened.</p>
+   <h2>Plot twist: I wasn't ignoring you. 😭</h2>
+   <div class="bigicon">🙈</div>
+   <p class="final">I genuinely didn't notice you looking over. I wasn't avoiding you — my brain just missed the goodbye moment.</p>
+   <div class="note">I'm sorry it came across that way. You deserved a proper bye!</div>
+   <p class="muted">Case finding: accidental miss. Not intentional ignoring.</p>
    <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>Final page →</button></div>
   </article>
   <article class="step">
-   <div class="kicker">04 / Case conclusion</div>
-   <h2>Can we call it even?</h2>
-   <p class="final">Next time, I'll make sure you get your goodbye. Deal? 🙂</p>
+   <div class="kicker">04 / One nice reminder</div>
+   <div class="bigicon">🌻</div>
+   <h2>Here's something I should've said.</h2>
+   <p class="final">I'm glad I got to know you. I hope this little page makes you smile, even just a bit.</p>
+   <div class="note">You matter. And you definitely deserved that goodbye. 💛</div>
+   <p class="muted">No big speech. Just a genuine little sorry.</p>
+   <div class="actions"><button class="back" data-back>← Back</button><button class="next" data-next>One last thing →</button></div>
+  </article>
+  <article class="step final-step">
+   <div class="kicker">05 / Case closed</div>
+   <div class="bigicon final-bloom">💐</div>
+   <h2>Sending you a virtual flower bunch!</h2>
+   <p class="final">Next time, no missed goodbyes. Promise to pay attention. 😊</p>
    <div class="choices">
-    <button class="choice" data-finish="Deal. One more bye 👋">Deal. One more bye 👋</button>
-    <button class="choice" data-finish="I'm still a little annoyed 😌">I'm still a little annoyed 😌</button>
+    <button class="choice" data-finish="A smile has been sent 💛">A smile received 😊</button>
+    <button class="choice" data-finish="Still thinking about it 😌">Still thinking 😌</button>
    </div>
-   <div class="note" id="finishNote">Your verdict is completely yours.</div>
-   <div class="actions"><button class="back" data-back>← Back</button><button class="next" id="restart">Read again ↻</button></div>
+   <div class="note" id="finishNote">Whatever your verdict, I hope your day gets a little brighter.</div>
+   <div class="actions"><button class="back" data-back>← Back</button><button class="next" id="restart">Replay the surprise ↻</button></div>
   </article>
  </section>
  <div class="footer">END OF FILE · NO DRAMA, JUST A MISSED BYE</div>
@@ -195,6 +242,23 @@ body{background:#070b19}
   document.getElementById('answerNote').textContent='Choose whichever feels true. No wrong answer.';
   document.getElementById('finishNote').textContent='Your verdict is completely yours.';
   show(0);
+ });
+ const giftBtn=document.getElementById('revealGift');
+ if(giftBtn) giftBtn.addEventListener('click',()=>{
+  const note=document.getElementById('giftNote');
+  note.textContent='Surprise! You deserve good days, random laughs, and all the little things that make you happy. 🌷💛';
+  note.classList.add('revealed');
+  document.getElementById('giftBox').innerHTML='<span>💖</span>';
+  for(let i=0;i<24;i++){
+   const p=document.createElement('span');p.className='confetti-piece';
+   p.textContent=['💛','💗','✨','🌸','⭐'][i%5];
+   p.style.left=(35+Math.random()*30)+'%';p.style.top='45%';
+   p.style.setProperty('--dx',(Math.random()*340-170)+'px');
+   p.style.setProperty('--dy',(Math.random()*-300-40)+'px');
+   p.style.setProperty('--rot',(Math.random()*300-150)+'deg');
+   document.body.appendChild(p);setTimeout(()=>p.remove(),1900);
+  }
+  giftBtn.textContent='SURPRISE UNLOCKED 💖';
  });
  show(0);
 })();
